@@ -259,7 +259,7 @@ req $IP "${POSTJ[@]}" -d '{"name": "firmware_grep", "input": {}}' "$BASE/api/too
 req $IP "${POSTJ[@]}" -d '{"input": {}}' "$BASE/api/tool"; expect "no tool name" 400 invalid_request
 req $IP -X POST -H "Content-Type: text/plain" -d '{"name": "knowledge_status"}' "$BASE/api/tool"; expect "text/plain" 415 unsupported_media_type
 req $IP "${POSTJ[@]}" -d '{"name": "setting", "input": {"name": "dyn_notch_count"}}' "$BASE/api/tool"
-[ "$STATUS" = 200 ] && [ "$(jq_ "(d['is_error'], d['summary'], sorted(d))")" = "(False, 'Betaflight 2026.6.1: dyn_notch_count = 3 (0..7)', ['content', 'd1', 'is_error', 'sources', 'summary'])" ] \
+[ "$STATUS" = 200 ] && [ "$(jq_ "(d['is_error'], d['summary'], sorted(d))")" = "(False, 'Betaflight 2026.6.2: dyn_notch_count = 3 (0..7)', ['content', 'd1', 'is_error', 'sources', 'summary'])" ] \
   && ok "setting dyn_notch_count -> {content, summary, is_error, sources}" || bad "tool shape" "$(head -c 300 "$BODY")"
 req $IP "${POSTJ[@]}" -d '{"name": "setting", "input": {"name": 5}}' "$BASE/api/tool"
 [ "$STATUS" = 200 ] && [ "$(jq_ "(d['is_error'], d['summary'])")" = "(True, 'setting: name must be a string')" ] \

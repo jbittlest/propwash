@@ -103,7 +103,8 @@ class Firmware:
         if self.kind != "betaflight" or len(self.v) < 2 or self.v[:2] < CLI_FROM:
             return None
         same = [t for t in BF_VERSIONS if _vtuple(t)[:2] == self.v[:2]]
-        return same[-1] if same else None
+        exact = [t for t in same if _vtuple(t) == self.v[:3]]  # 2026.6.1 has its own table beside 2026.6.2
+        return (exact or same or [None])[-1]
 
     @property
     def label(self) -> str:

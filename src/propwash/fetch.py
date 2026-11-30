@@ -51,8 +51,9 @@ class Repo:
         return SOURCES / self.key
 
 
-# The newest release of each line (a pilot on 4.2.5 gets 4.2.11's table). Oldest first.
-BF_VERSIONS = ["3.5.7", "4.0.6", "4.1.7", "4.2.11", "4.3.2", "4.4.3", "4.5.5", "2025.12.5", "2026.6.1"]
+# The newest release of each line (a pilot on 4.2.5 gets 4.2.11's table), and 2026.6.1, kept beside
+# 2026.6.2 because its simulator harvest verifies it. Oldest first.
+BF_VERSIONS = ["3.5.7", "4.0.6", "4.1.7", "4.2.11", "4.3.2", "4.4.3", "4.5.5", "2025.12.5", "2026.6.1", "2026.6.2"]
 INAV_VERSIONS = ["2.6.1", "3.0.2", "4.1.0", "5.1.0", "6.1.1", "7.1.2", "8.0.1", "9.1.0"]
 # ArduPilot's versioned parameter metadata (autotest.ardupilot.org/Parameters/versioned) starts at 4.1.
 AP_PARAM_VERSIONS = {"Copter": ["stable-4.1.6", "stable-4.2.4", "stable-4.3.8", "stable-4.4.4", "stable-4.5.7",

@@ -61,7 +61,7 @@ def test_betaflight_validation_reads_harvests_through_precedence(harvest_dirs):
 def test_committed_fixtures_cover_the_sitl_versions():
     """The fixtures are what a fresh install validates Betaflight defaults against."""
     files = sorted(p.stem for p in bf_sitl.FIXTURE_DIR.glob("*.json"))
-    assert files == ["2025.12.5", "2026.6.1", "4.4.3", "4.5.5"]
+    assert files == ["2025.12.5", "2026.6.1", "2026.6.2", "4.4.3", "4.5.5"]
     for v in files:
         data = json.loads((bf_sitl.FIXTURE_DIR / f"{v}.json").read_text())
         assert data["version"] == v and len(data["params"]) >= 200

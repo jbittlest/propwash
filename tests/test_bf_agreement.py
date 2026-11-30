@@ -12,7 +12,7 @@ import pytest
 from propwash.ingest import betaflight, bf_reference
 from propwash.paths import FIXTURES, SOURCES
 
-SITL_VERSIONS = ["4.4.3", "4.5.5", "2025.12.5", "2026.6.1"]  # the committed SITL harvests
+SITL_VERSIONS = ["4.4.3", "4.5.5", "2025.12.5", "2026.6.1", "2026.6.2"]  # the committed SITL harvests
 # Real-FC `get` dumps in Betaflight's docs that the generic build doesn't match: that
 # board's own configuration (DShot burst, a dashboard on I2C, an FC mounted at 45 degrees).
 DOCS_DUMP_AGREE = 1082

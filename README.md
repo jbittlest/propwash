@@ -175,7 +175,7 @@ independent sources:
   telemetry, LED strip and more), so it knows only part of each version's settings.
   Configured like SITL, the extractor agrees with it on **every default, range,
   allowed-value list and scope** SITL reports: 300 settings in 4.4.3, 311 in 4.5.5,
-  334 in 2025.12.5 and 406 in 2026.6.1. The harvests ship in
+  334 in 2025.12.5, and 406 in each of 2026.6.1 and 2026.6.2. The harvests ship in
   `src/propwash/fixtures/betaflight-sitl/`. Where SITL's target differs from real
   hardware (sensor buses, motor protocol, `max_aux_channels`: 14 with an FPU, 6
   without), the index gives the real-FC value, marks the setting target-dependent

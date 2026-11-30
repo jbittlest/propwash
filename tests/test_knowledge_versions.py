@@ -11,6 +11,8 @@ from propwash import knowledge
     ("betaflight", "v4.4", "4.4.3"),
     ("betaflight", "4.5.1", "4.5.5"),          # unindexed patch: its own line, not the newest firmware
     ("betaflight", "2025.12.2", "2025.12.5"),
+    ("betaflight", "2026.6", "2026.6.2"),
+    ("betaflight", "2026.6.1", "2026.6.1"),     # indexed itself, beside the newer 2026.6.2
     ("inav", "9", "9.1.0"),
     ("inav", "8.0.0", "8.0.1"),
     ("betaflight", "4.2.0", "4.2.11"),
