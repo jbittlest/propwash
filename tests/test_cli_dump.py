@@ -108,3 +108,28 @@ def test_build_dependent_default_is_not_assumed():
     r = analyze(HEADER_45 + "serial 1 64 115200 57600 0 115200\naux 0 0 0 1700 2100 0 0\n"
                 "set osd_displayport_device = MSP\n")
     assert has(r, "osd", "no UART has MSP enabled"), areas(r)
+
+
+HEADER_40 = "# version\n# Betaflight / STM32F405 (S405) 4.0.6 Sep  1 2019 / 11:22:45 (2bc5ebd1d) MSP API: 1.41\n"
+HEADER_42 = "# version\n# Betaflight / STM32F7X2 (S7X2) 4.2.11 Nov 17 2021 / 11:22:45 (948ba6339) MSP API: 1.43\n"
+
+
+def _has_version(v: str) -> bool:
+    con = sqlite3.connect(f"{paths.DB_PATH.resolve().as_uri()}?mode=ro", uri=True)
+    try:
+        return con.execute("SELECT 1 FROM params WHERE firmware='betaflight' AND version=?", (v,)).fetchone() is not None
+    finally:
+        con.close()
+
+
+@pytest.mark.skipif(not (_full_betaflight_table() and _has_version("4.0.6") and _has_version("4.2.11")),
+                    reason="index lacks Betaflight 4.0/4.2")
+def test_pre_43_names():
+    # 4.0 builds DShot in (modelled as an F7, not an H7 it didn't support)
+    r = analyze(HEADER_40 + "set motor_pwm_protocol = DSHOT600\nset dshot_bidir = ON\n")
+    assert not has(r, "settings", "outside the allowed")
+    # 4.2 calls the lowpass gyro_lowpass_hz: one set means it isn't "all disabled"
+    r = analyze(HEADER_42 + "set gyro_lowpass_hz = 90\nset gyro_lowpass2_hz = 0\n")
+    assert not has(r, "filters", "lowpass filters are disabled")
+    r = analyze(HEADER_42 + "set gyro_lowpass_hz = 0\nset gyro_lowpass2_hz = 0\nset dyn_lpf_gyro_min_hz = 0\n")
+    assert has(r, "filters", "lowpass filters are disabled")

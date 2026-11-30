@@ -263,9 +263,21 @@ def export(db: Path, out: Path, since: Path | None = None) -> dict:
         old = sqlite3.connect(since.resolve().as_uri() + "?mode=ro", uri=True)
         old_combos = _combos(old)
         old.close()
-        new_combos = _combos(con) - old_combos
         if not old_combos <= _combos(con):
             raise ExportError(f"{since} has firmware versions this index lacks; an incremental export can't remove them")
+        # new versions, and versions whose rows changed (rewritten whole: INSERT OR REPLACE
+        # covers changed rows; a setting dropped from a version would need a full export)
+        con.execute("ATTACH ? AS since", (since.resolve().as_uri() + "?mode=ro",))
+        cols = ", ".join(f"coalesce({c}, '') AS {c}" if c == "vehicle" else c for c in PARAM_COLS)
+        changed = {(fw, veh, v) for fw, veh, v in con.execute(
+            f"SELECT DISTINCT firmware, vehicle, version FROM (SELECT {cols} FROM main.params "
+            f"EXCEPT SELECT {cols} FROM since.params)")}
+        dropped = con.execute(f"SELECT count(*) FROM (SELECT firmware, coalesce(vehicle, ''), version, name FROM since.params "
+                              f"EXCEPT SELECT firmware, coalesce(vehicle, ''), version, name FROM main.params)").fetchone()[0]
+        con.execute("DETACH since")
+        if dropped:
+            raise ExportError(f"{dropped} setting(s) in {since} are gone from this index; run a full export")
+        new_combos = (_combos(con) - old_combos) | changed
     changed_versions = {(fw, v) for fw, _, v in new_combos} if new_combos is not None else None
 
     # ---- what is in the index, and the transcript guard

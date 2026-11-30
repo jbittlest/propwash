@@ -357,13 +357,15 @@ def _betaflight_rules(d: Dump, e: Effective, ports: list[dict], modes: list[dict
         out.append(_f("warn", "filters", "No RPM filter and dyn_notch_count = 0: nothing is tracking "
                       "motor noise. Expect hot motors or a noisy gyro unless the lowpass filters are "
                       "strong.", {"dshot_bidir": e.get("dshot_bidir"), "dyn_notch_count": e.get("dyn_notch_count")}))
-    lpf_off = all((e.num(n) or 0) == 0 for n in ("gyro_lpf1_static_hz", "gyro_lpf1_dyn_min_hz", "gyro_lpf2_static_hz")
-                  if n in e.table)
+    # 4.3 renamed the gyro lowpass settings (gyro_lowpass_hz -> gyro_lpf1_static_hz and so on)
+    lpfs = [n for n in ("gyro_lpf1_static_hz", "gyro_lpf1_dyn_min_hz", "gyro_lpf2_static_hz",
+                        "gyro_lowpass_hz", "dyn_lpf_gyro_min_hz", "gyro_lowpass2_hz") if n in e.table]
+    lpf_off = bool(lpfs) and all((e.num(n) or 0) == 0 for n in lpfs)
     if lpf_off and no_rpm:
         out.append(_f("warn", "filters", "All gyro lowpass filters are disabled and there's no RPM "
                       "filter. Running with no gyro lowpass is only sane on a very clean build with "
                       "RPM filtering; check motor temperatures after a short flight.",
-                      {n: e.get(n) for n in ("gyro_lpf1_static_hz", "gyro_lpf1_dyn_min_hz", "gyro_lpf2_static_hz")}))
+                      {n: e.get(n) for n in lpfs}))
 
     arm = [m for m in modes if m["mode"] == "ARM"]
     if d.aux and not arm:

@@ -64,7 +64,8 @@ BUILD = DATA / "build"  # full-tree checkouts made by bf_sitl.py; last resort fo
 _SKIP_DIRS = {"startup", "vcp", "vcp_hal", "vcpf4", "msc"}
 _OTHER_MCU_DRIVERS = {"at32", "apm32"}
 _CHAIN_FILES = {"common_pre.h", "common_post.h", "common_defaults_post.h",
-                "common_deprecated_post.h", "serial_post.h"}
+                "common_deprecated_post.h", "serial_post.h",
+                "common_fc_pre.h", "common_fc_post.h"}  # the last two: 3.x
 
 # `USE_*` names that never mean "add a feature": target resources (UARTn, SPI_DEVICE_n),
 # board wiring (I2C_PULLUP, I2C_GYRO, SPI_MAG, GYRO_CLKIN), alternative implementations
@@ -94,6 +95,13 @@ _GENERIC_FLAGS = {"STM32H743": "", "STM32H7": "", "STM32H743xx": "", "STM32": ""
                   "TARGET_FLASH_SIZE": "2048", "USE_HAL_DRIVER": "", "USE_FULL_LL_DRIVER": "",
                   "HSE_VALUE": "8000000", "MAX_MPU_REGIONS": "16", "__TARGET__": '"STM32H743"',
                   "__FPU_PRESENT": "1", "__FPU_USED": "1"}
+# Before 4.1 there was no H7 support (common_pre.h has no STM32H7 block, so an H7 build gets
+# no DShot, no RPM filter...): those lines are modelled as an F722, the common F7 of the time.
+_GENERIC_TARGET_OLD = "STM32F7X2"
+_GENERIC_FLAGS_OLD = {"STM32F7X2": "", "STM32F7": "", "STM32F722xx": "", "STM32": "",
+                      "TARGET_FLASH_SIZE": "512", "USE_HAL_DRIVER": "", "USE_FULL_LL_DRIVER": "",
+                      "HSE_VALUE": "8000000", "__TARGET__": '"STM32F7X2"',
+                      "__FPU_PRESENT": "1", "__FPU_USED": "1"}
 _SITL_FLAGS = {"SITL": "", "SIMULATOR_BUILD": "", "TARGET_FLASH_SIZE": "2048",
                "__TARGET__": '"SITL"'}
 
@@ -886,7 +894,7 @@ class _Model:
 
     # -- the platform.h chain, processed in order like the compiler would
     def _run_chain(self) -> None:
-        flags = _GENERIC_FLAGS if self.policy else _SITL_FLAGS
+        flags = (_GENERIC_FLAGS_OLD if self._old_mcu else _GENERIC_FLAGS) if self.policy else _SITL_FLAGS
         for k, v in flags.items():
             self.chain[k] = _Def(k, None, _lex(v), "<cmdline>", 0, 0, False)
         target = self._target_file()
@@ -937,8 +945,14 @@ class _Model:
     def files(self):
         return [(rel, f) for rel, f in self.src.files.items() if not self.hidden(rel)]
 
+    @property
+    def _old_mcu(self) -> bool:
+        """True for the lines that predate H7 support: 3.x and 4.0."""
+        major_minor = tuple(int(x) for x in self.src.version.split(".")[:2])
+        return major_minor < (4, 1)
+
     def _target_file(self) -> Path | None:
-        name = _GENERIC_TARGET if self.policy else "SITL"
+        name = (_GENERIC_TARGET_OLD if self._old_mcu else _GENERIC_TARGET) if self.policy else "SITL"
         cands = [self.src.root / "target" / name / "target.h"]
         if self.src.platform:
             sub = "STM32" if self.policy else "SIMULATOR"
@@ -1425,7 +1439,7 @@ class _Model:
                     self._funcs.setdefault(m.group(1), []).append(rel)
         rels = self._funcs.get(name, [])
         # MCU-family files are chosen by the makefile, not #if: prefer the H7 one
-        fam = "h7" if self.policy else "sitl"
+        fam = ("f7" if self._old_mcu else "h7") if self.policy else "sitl"
         rels = sorted(rels, key=lambda r: (r != ctx, r.startswith("platform/") and fam not in r.lower(),
                                            r.endswith(".h")))
         for rel in rels:

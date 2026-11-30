@@ -19,11 +19,14 @@ your computer). Chat runs on the host's key and needs the host's password.
 
 ## What it knows
 
-- **Every setting, per firmware version.** Betaflight 4.3 → 2026.6, iNav 6 → 9,
-  ArduPilot Copter and Plane 4.6 → 4.7 and Rover 4.7: names, defaults, ranges,
-  allowed values, and exactly how they changed between versions. Betaflight
-  defaults are extracted from the firmware source and checked against the running
-  firmware (see [How the defaults are verified](#how-the-defaults-are-verified)).
+- **Every setting, per firmware version.** Betaflight 3.5 → 2026.6, iNav 2.6 → 9,
+  ArduPilot Copter, Plane and Rover 4.1 → 4.7 (the newest release of each line; a
+  patch release reads its line's table): names, defaults, ranges, allowed values, and
+  exactly how they changed between versions. Betaflight defaults are extracted from
+  the firmware source and checked against the running firmware (see
+  [How the defaults are verified](#how-the-defaults-are-verified)). Older lines don't
+  publish their settings in a machine-readable form (iNav before 2.6 has no defaults
+  in settings.yaml; ArduPilot's versioned metadata starts at 4.1).
 - **The docs.** Betaflight docs and wiki, iNav docs and wiki, the ArduPilot wiki,
   ExpressLRS, EdgeTX, HDZero, Bluejay and AM32, every GitHub release note for
   Betaflight, iNav, ArduPilot, ExpressLRS and EdgeTX, ArduPilot log-message
@@ -186,7 +189,7 @@ independent sources:
 
 Settings that neither source covers rest on the static extraction alone: about
 half of 4.4.3 and 2026.6.1 (no docs dump for those), about 12% of 4.5.5 and 22% of
-2025.12.5, and all of 4.3.2 (see Limitations). `tests/test_bf_agreement.py`
+2025.12.5, and all of 3.5.7 through 4.3.2 (see Limitations). `tests/test_bf_agreement.py`
 recomputes the SITL and docs-dump numbers from the sources, and CI's weekly
 from-scratch build runs it.
 
@@ -201,8 +204,11 @@ from the source when needed).
 - Log-analyzer thresholds follow the ArduPilot wiki where it gives one; other
   thresholds are labelled as heuristics in the output. Blackbox motor imbalance
   assumes a quad-X in Betaflight's motor order.
-- Betaflight 4.3.2 defaults are source-derived only (its SITL doesn't boot on
-  macOS, where the harvests were made).
+- Betaflight 3.5.7 to 4.3.2 defaults are source-derived only (no SITL harvest:
+  4.3.2's SITL doesn't boot on macOS, where the harvests were made). 3.5 and 4.0 are
+  modelled as an F722 build, the lines after as an H743, so MCU-specific defaults are
+  for those chips. The blackbox doctor writes CLI fixes for 4.3 and later; older logs
+  get the values in words.
 - It's a tool for understanding your setup, not a substitute for testing
   carefully. Props off for any bench work, verify failsafe before flying, and
   check your local rules for VTX and radio power.
