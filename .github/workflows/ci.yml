@@ -77,8 +77,9 @@ jobs:
           curl -fsS http://127.0.0.1:8000/api/health | python3 -c 'import json, sys; h = json.load(sys.stdin); assert h["ok"] and not h["index_ready"], h'
       - name: Server runs as the unprivileged user, with no_new_privs
         run: |
-          docker top propwash -eo uid,args | tee /dev/stderr \
-            | awk '/python[0-9.]* [^ ]*propwash serve/ { seen = 1; if ($1 != 1000) bad = 1 } END { exit !(seen && !bad) }'
+          # Docker 28+ needs a pid column in `docker top` output.
+          docker top propwash -eo pid,uid,args | tee /dev/stderr \
+            | awk '/python[0-9.]* [^ ]*propwash serve/ { seen = 1; if ($2 != 1000) bad = 1 } END { exit !(seen && !bad) }'
           # "[ ]" keeps this shell from matching its own command line.
           docker exec propwash sh -c 'seen=0; for p in /proc/[0-9]*; do
               if tr "\0" " " < "$p/cmdline" 2>/dev/null | grep -q "propwash[ ]serve"; then
