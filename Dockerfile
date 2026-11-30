@@ -12,7 +12,7 @@
 
 FROM ghcr.io/astral-sh/uv:0.12.13@sha256:b485bd65cc2cf1c9a93b3554012c9c3778cf7b1b5fd3d3096ce9e1226c97e1e6 AS uv
 
-FROM python:3.12-slim-bookworm@sha256:782412e85d0f0984994c290652577d4018aff08145c85b262bb63dc0c7522254 AS build
+FROM python:3.15-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c AS build
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends build-essential ca-certificates git \
@@ -41,7 +41,7 @@ RUN uv sync --frozen --no-dev \
     && .venv/bin/python -m compileall -q src
 
 
-FROM python:3.12-slim-bookworm@sha256:782412e85d0f0984994c290652577d4018aff08145c85b262bb63dc0c7522254
+FROM python:3.15-slim-bookworm@sha256:498829c717b1e59fc42f0e7865eafe4e04ca0f70a3769d4ae70ba218df54507c
 
 # git fetches the sources on first start; tini forwards signals to the setup/server
 # process group and reaps what it leaves behind.
