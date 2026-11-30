@@ -1,0 +1,307 @@
+[
+ {
+  "id": "bf-default-failsafe_recovery_delay-4.5",
+  "category": "betaflight-default",
+  "question": "In Betaflight 4.5, what is the default value of the CLI setting `failsafe_recovery_delay`?",
+  "answer": "5",
+  "wrong_if": [
+   "10"
+  ],
+  "note": "changed from 10 in 4.4"
+ },
+ {
+  "id": "bf-default-horizon_level_strength-4.5",
+  "category": "betaflight-default",
+  "question": "In Betaflight 4.5, what is the default value of the CLI setting `horizon_level_strength`?",
+  "answer": "75",
+  "wrong_if": [
+   "50"
+  ],
+  "note": "changed from 50 in 4.4"
+ },
+ {
+  "id": "bf-default-use_unsynced_pwm-4.5",
+  "category": "betaflight-default",
+  "question": "In Betaflight 4.5, what is the default value of the CLI setting `use_unsynced_pwm`?",
+  "answer": "ON",
+  "wrong_if": [
+   "OFF"
+  ],
+  "note": "changed from OFF in 4.4"
+ },
+ {
+  "id": "bf-default-d_pitch-2025.12",
+  "category": "betaflight-default",
+  "question": "In Betaflight 2025.12, what is the default value of the CLI setting `d_pitch`?",
+  "answer": "34",
+  "wrong_if": [
+   "46"
+  ],
+  "note": "changed from 46 in 4.5"
+ },
+ {
+  "id": "bf-default-d_roll-2025.12",
+  "category": "betaflight-default",
+  "question": "In Betaflight 2025.12, what is the default value of the CLI setting `d_roll`?",
+  "answer": "30",
+  "wrong_if": [
+   "40"
+  ],
+  "note": "changed from 40 in 4.5"
+ },
+ {
+  "id": "bf-default-feedforward_averaging-2025.12",
+  "category": "betaflight-default",
+  "question": "In Betaflight 2025.12, what is the default value of the CLI setting `feedforward_averaging`?",
+  "answer": "2_POINT",
+  "wrong_if": [
+   "OFF"
+  ],
+  "note": "changed from OFF in 4.5"
+ },
+ {
+  "id": "bf-default-feedforward_smooth_factor-2025.12",
+  "category": "betaflight-default",
+  "question": "In Betaflight 2025.12, what is the default value of the CLI setting `feedforward_smooth_factor`?",
+  "answer": "65",
+  "wrong_if": [
+   "25"
+  ],
+  "note": "changed from 25 in 4.5"
+ },
+ {
+  "id": "bf-default-iterm_windup-2025.12",
+  "category": "betaflight-default",
+  "question": "In Betaflight 2025.12, what is the default value of the CLI setting `iterm_windup`?",
+  "answer": "80",
+  "wrong_if": [
+   "85"
+  ],
+  "note": "changed from 85 in 4.5"
+ },
+ {
+  "id": "bf-default-launch_control_mode-2025.12",
+  "category": "betaflight-default",
+  "question": "In Betaflight 2025.12, what is the default value of the CLI setting `launch_control_mode`?",
+  "answer": "PITCHONLY",
+  "wrong_if": [
+   "NORMAL"
+  ],
+  "note": "changed from NORMAL in 4.5"
+ },
+ {
+  "id": "bf-rename-d_min_pitch-2025.12",
+  "category": "betaflight-rename",
+  "question": "`d_min_pitch` exists in Betaflight 4.5. What is the equivalent CLI setting called in Betaflight 2025.12?",
+  "answer": "d_max_pitch",
+  "wrong_if": [
+   "d_min_pitch"
+  ]
+ },
+ {
+  "id": "bf-rename-d_min_roll-2025.12",
+  "category": "betaflight-rename",
+  "question": "`d_min_roll` exists in Betaflight 4.5. What is the equivalent CLI setting called in Betaflight 2025.12?",
+  "answer": "d_max_roll",
+  "wrong_if": [
+   "d_min_roll"
+  ]
+ },
+ {
+  "id": "bf-rename-simplified_dmax_gain-2025.12",
+  "category": "betaflight-rename",
+  "question": "`simplified_dmax_gain` exists in Betaflight 4.5. What is the equivalent CLI setting called in Betaflight 2025.12?",
+  "answer": "simplified_d_max_gain",
+  "wrong_if": [
+   "simplified_dmax_gain"
+  ]
+ },
+ {
+  "id": "bf-default-altitude_d_lpf-2026.6",
+  "category": "betaflight-default",
+  "question": "In Betaflight 2026.6, what is the default value of the CLI setting `altitude_d_lpf`?",
+  "answer": "300",
+  "wrong_if": [
+   "100"
+  ],
+  "note": "changed from 100 in 2025.12"
+ },
+ {
+  "id": "bf-default-ap_altitude_d-2026.6",
+  "category": "betaflight-default",
+  "question": "In Betaflight 2026.6, what is the default value of the CLI setting `ap_altitude_d`?",
+  "answer": "30",
+  "wrong_if": [
+   "15"
+  ],
+  "note": "changed from 15 in 2025.12"
+ },
+ {
+  "id": "bf-default-ap_altitude_f-2026.6",
+  "category": "betaflight-default",
+  "question": "In Betaflight 2026.6, what is the default value of the CLI setting `ap_altitude_f`?",
+  "answer": "30",
+  "wrong_if": [
+   "15"
+  ],
+  "note": "changed from 15 in 2025.12"
+ },
+ {
+  "id": "bf-default-ap_altitude_i-2026.6",
+  "category": "betaflight-default",
+  "question": "In Betaflight 2026.6, what is the default value of the CLI setting `ap_altitude_i`?",
+  "answer": "30",
+  "wrong_if": [
+   "15"
+  ],
+  "note": "changed from 15 in 2025.12"
+ },
+ {
+  "id": "bf-default-ap_altitude_p-2026.6",
+  "category": "betaflight-default",
+  "question": "In Betaflight 2026.6, what is the default value of the CLI setting `ap_altitude_p`?",
+  "answer": "30",
+  "wrong_if": [
+   "15"
+  ],
+  "note": "changed from 15 in 2025.12"
+ },
+ {
+  "id": "bf-default-ap_position_cutoff-2026.6",
+  "category": "betaflight-default",
+  "question": "In Betaflight 2026.6, what is the default value of the CLI setting `ap_position_cutoff`?",
+  "answer": "30",
+  "wrong_if": [
+   "80"
+  ],
+  "note": "changed from 80 in 2025.12"
+ },
+ {
+  "id": "bf-default-ap_throttle_max-2026.6",
+  "category": "betaflight-default",
+  "question": "In Betaflight 2026.6, what is the default value of the CLI setting `ap_throttle_max`?",
+  "answer": "1900",
+  "wrong_if": [
+   "1700"
+  ],
+  "note": "changed from 1700 in 2025.12"
+ },
+ {
+  "id": "bf-default-d_max_advance-2026.6",
+  "category": "betaflight-default",
+  "question": "In Betaflight 2026.6, what is the default value of the CLI setting `d_max_advance`?",
+  "answer": "35",
+  "wrong_if": [
+   "20"
+  ],
+  "note": "changed from 20 in 2025.12"
+ },
+ {
+  "id": "bf-default-d_max_gain-2026.6",
+  "category": "betaflight-default",
+  "question": "In Betaflight 2026.6, what is the default value of the CLI setting `d_max_gain`?",
+  "answer": "0",
+  "wrong_if": [
+   "37"
+  ],
+  "note": "changed from 37 in 2025.12"
+ },
+ {
+  "id": "inav-default-nav_fw_max_thr",
+  "category": "inav-default",
+  "question": "In iNav 9.1, what is the default value of the CLI setting `nav_fw_max_thr`?",
+  "answer": "1700",
+  "wrong_if": []
+ },
+ {
+  "id": "inav-default-nav_fw_launch_max_angle",
+  "category": "inav-default",
+  "question": "In iNav 9.1, what is the default value of the CLI setting `nav_fw_launch_max_angle`?",
+  "answer": "45",
+  "wrong_if": []
+ },
+ {
+  "id": "inav-default-nav_wp_radius",
+  "category": "inav-default",
+  "question": "In iNav 9.1, what is the default value of the CLI setting `nav_wp_radius`?",
+  "answer": "100",
+  "wrong_if": []
+ },
+ {
+  "id": "inav-default-nav_mc_vel_z_p",
+  "category": "inav-default",
+  "question": "In iNav 9.1, what is the default value of the CLI setting `nav_mc_vel_z_p`?",
+  "answer": "100",
+  "wrong_if": []
+ },
+ {
+  "id": "inav-default-nav_mc_vel_xy_dterm_lpf_hz",
+  "category": "inav-default",
+  "question": "In iNav 9.1, what is the default value of the CLI setting `nav_mc_vel_xy_dterm_lpf_hz`?",
+  "answer": "2",
+  "wrong_if": []
+ },
+ {
+  "id": "inav-default-nav_wp_max_safe_distance",
+  "category": "inav-default",
+  "question": "In iNav 9.1, what is the default value of the CLI setting `nav_wp_max_safe_distance`?",
+  "answer": "100",
+  "wrong_if": []
+ },
+ {
+  "id": "inav-default-nav_fw_launch_detect_time",
+  "category": "inav-default",
+  "question": "In iNav 9.1, what is the default value of the CLI setting `nav_fw_launch_detect_time`?",
+  "answer": "40",
+  "wrong_if": []
+ },
+ {
+  "id": "inav-default-nav_rth_climb_first_stage_mode",
+  "category": "inav-default",
+  "question": "In iNav 9.1, what is the default value of the CLI setting `nav_rth_climb_first_stage_mode`?",
+  "answer": "AT_LEAST",
+  "wrong_if": []
+ },
+ {
+  "id": "ap-range-INS_HNTCH_FREQ",
+  "category": "ardupilot-range",
+  "question": "In ArduCopter 4.7, what is the documented maximum of parameter `INS_HNTCH_FREQ`?",
+  "answer": "495",
+  "wrong_if": []
+ },
+ {
+  "id": "ap-range-ATC_LAND_P_MULT",
+  "category": "ardupilot-range",
+  "question": "In ArduCopter 4.7, what is the documented maximum of parameter `ATC_LAND_P_MULT`?",
+  "answer": "1.0",
+  "wrong_if": []
+ },
+ {
+  "id": "ap-range-ATC_RAT_RLL_IMAX",
+  "category": "ardupilot-range",
+  "question": "In ArduCopter 4.7, what is the documented maximum of parameter `ATC_RAT_RLL_IMAX`?",
+  "answer": "1",
+  "wrong_if": []
+ },
+ {
+  "id": "ap-range-ATC_RAT_YAW_NEF",
+  "category": "ardupilot-range",
+  "question": "In ArduCopter 4.7, what is the documented maximum of parameter `ATC_RAT_YAW_NEF`?",
+  "answer": "8",
+  "wrong_if": []
+ },
+ {
+  "id": "ap-range-MOT_SPIN_ARM",
+  "category": "ardupilot-range",
+  "question": "In ArduCopter 4.7, what is the documented maximum of parameter `MOT_SPIN_ARM`?",
+  "answer": "0.2",
+  "wrong_if": []
+ },
+ {
+  "id": "ap-range-MOT_SLEW_DN_TIME",
+  "category": "ardupilot-range",
+  "question": "In ArduCopter 4.7, what is the documented maximum of parameter `MOT_SLEW_DN_TIME`?",
+  "answer": "0.5",
+  "wrong_if": []
+ }
+]

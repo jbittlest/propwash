@@ -1,0 +1,15 @@
+# Actions (pinned to commit SHAs in .github/workflows) and the Dockerfile's base images
+# (pinned by digest) only move when a reviewed pull request moves them.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly

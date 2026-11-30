@@ -1,0 +1,34 @@
+# The image is built from pyproject.toml, uv.lock, README.md, src/, docker/ and scripts/
+# only. Everything else stays out of the build context: local data and secrets especially.
+
+# Cloned sources, index, uploads, sample logs
+data/
+
+# A private local tool that is not part of the app (see .gitignore)
+src/propwash/youtube.py
+
+# Secrets and machine-specific config
+.env
+.env.*
+.mcp.json
+
+# Environments, caches, build output
+.venv/
+**/__pycache__/
+**/*.py[oc]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+node_modules/
+build/
+dist/
+*.egg-info/
+
+# Repo tooling and files the image doesn't run
+.git/
+.github/
+.devcontainer/
+evals/results-*
+tests/
+docs/
+.DS_Store

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "propwash": {
+      "command": "uv",
+      "args": ["run", "propwash", "mcp"],
+      "env": {"PYTHONPATH": "src"}
+    }
+  }
+}

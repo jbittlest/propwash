@@ -1,0 +1,46 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments and tool caches
+.venv
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+node_modules/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# propwash data: cloned sources, downloads, the built index, uploads, sample logs and
+# private transcripts. None of it is ours to redistribute; `propwash build` recreates it.
+# Anchored, and with no trailing slash so a `data` symlink to another disk is ignored too
+# (a committed link would publish its absolute target). tests/data/ and the like are not.
+/data
+/uploads
+# Already covered by /data; spelled out because they must never be committed.
+/data/samples/
+/data/youtube/
+# A private local tool (a caption fetcher for the opt-in transcript store) that is not
+# part of propwash: kept out of the repo, and nothing here imports it.
+/src/propwash/youtube.py
+# Flight logs never belong in the repo, wherever they land; tests generate their own.
+*.[bB][bB][lL]
+*.[bB][fF][lL]
+*.[bB][iI][nN]
+*.[uU][lL][gG]
+*.[tT][lL][oO][gG]
+evals/results-*.json
+
+# OS/editor clutter
+.DS_Store
+
+# local Claude Code session config
+.claude/

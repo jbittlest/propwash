@@ -1,0 +1,2361 @@
+{
+ "version": "2025.12.5",
+ "firmware_banner": "version\r\n# Betaflight / SITL (SITL) 2025.12.5 Sep 13 2026 / 21:51:00 (7348054f2) MSP API: 1.47\r\n\r\n#",
+ "params": {
+  "gyro_hardware_lpf": {
+   "default": "NORMAL",
+   "scope": "master",
+   "values": [
+    "NORMAL",
+    "OPTION_1",
+    "OPTION_2",
+    "EXPERIMENTAL"
+   ]
+  },
+  "gyro_lpf1_type": {
+   "default": "PT1",
+   "scope": "master",
+   "values": [
+    "PT1",
+    "BIQUAD",
+    "PT2",
+    "PT3"
+   ]
+  },
+  "gyro_lpf1_static_hz": {
+   "default": "250",
+   "scope": "master",
+   "min": "0",
+   "max": "1000"
+  },
+  "gyro_lpf2_type": {
+   "default": "PT1",
+   "scope": "master",
+   "values": [
+    "PT1",
+    "BIQUAD",
+    "PT2",
+    "PT3"
+   ]
+  },
+  "gyro_lpf2_static_hz": {
+   "default": "500",
+   "scope": "master",
+   "min": "0",
+   "max": "1000"
+  },
+  "gyro_notch1_hz": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "1000"
+  },
+  "gyro_notch1_cutoff": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "1000"
+  },
+  "gyro_notch2_hz": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "1000"
+  },
+  "gyro_notch2_cutoff": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "1000"
+  },
+  "gyro_calib_duration": {
+   "default": "125",
+   "scope": "master",
+   "min": "50",
+   "max": "3000"
+  },
+  "gyro_calib_noise_limit": {
+   "default": "48",
+   "scope": "master",
+   "min": "0",
+   "max": "200"
+  },
+  "gyro_offset_yaw": {
+   "default": "0",
+   "scope": "master",
+   "min": "-1000",
+   "max": "1000"
+  },
+  "gyro_overflow_detect": {
+   "default": "ALL",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "YAW",
+    "ALL"
+   ]
+  },
+  "yaw_spin_recovery": {
+   "default": "AUTO",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON",
+    "AUTO"
+   ]
+  },
+  "yaw_spin_threshold": {
+   "default": "1950",
+   "scope": "master",
+   "min": "500",
+   "max": "1950"
+  },
+  "gyro_lpf1_dyn_min_hz": {
+   "default": "250",
+   "scope": "master",
+   "min": "0",
+   "max": "1000"
+  },
+  "gyro_lpf1_dyn_max_hz": {
+   "default": "500",
+   "scope": "master",
+   "min": "0",
+   "max": "1000"
+  },
+  "gyro_lpf1_dyn_expo": {
+   "default": "5",
+   "scope": "master",
+   "min": "0",
+   "max": "10"
+  },
+  "gyro_filter_debug_axis": {
+   "default": "ROLL",
+   "scope": "master",
+   "values": [
+    "ROLL",
+    "PITCH",
+    "YAW"
+   ]
+  },
+  "acc_hardware": {
+   "default": "AUTO",
+   "scope": "master",
+   "values": [
+    "AUTO",
+    "NONE",
+    "MPU6050",
+    "MPU6000",
+    "MPU6500",
+    "MPU9250",
+    "ICM20601",
+    "ICM20602",
+    "ICM20608G",
+    "ICM20649",
+    "ICM20689",
+    "ICM42605",
+    "ICM42688P",
+    "BMI160",
+    "BMI270",
+    "LSM6DSO",
+    "LSM6DSV16X",
+    "IIM42653",
+    "ICM45605",
+    "ICM45686",
+    "ICM40609D",
+    "IIM42652",
+    "VIRTUAL"
+   ]
+  },
+  "acc_lpf_hz": {
+   "default": "25",
+   "scope": "master",
+   "min": "0",
+   "max": "500"
+  },
+  "acc_trim_pitch": {
+   "default": "0",
+   "scope": "master",
+   "min": "-300",
+   "max": "300"
+  },
+  "acc_trim_roll": {
+   "default": "0",
+   "scope": "master",
+   "min": "-300",
+   "max": "300"
+  },
+  "acc_calibration": {
+   "default": "0,0,0,0",
+   "scope": "master",
+   "array_length": 4
+  },
+  "align_mag": {
+   "default": "DEFAULT",
+   "scope": "master",
+   "values": [
+    "DEFAULT",
+    "CW0",
+    "CW90",
+    "CW180",
+    "CW270",
+    "CW0FLIP",
+    "CW90FLIP",
+    "CW180FLIP",
+    "CW270FLIP",
+    "CUSTOM"
+   ]
+  },
+  "mag_align_roll": {
+   "default": "0",
+   "scope": "master",
+   "min": "-3600",
+   "max": "3600"
+  },
+  "mag_align_pitch": {
+   "default": "0",
+   "scope": "master",
+   "min": "-3600",
+   "max": "3600"
+  },
+  "mag_align_yaw": {
+   "default": "0",
+   "scope": "master",
+   "min": "-3600",
+   "max": "3600"
+  },
+  "mag_bustype": {
+   "default": "NONE",
+   "scope": "master",
+   "values": [
+    "NONE",
+    "I2C",
+    "SPI",
+    "SLAVE"
+   ]
+  },
+  "mag_i2c_device": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "0"
+  },
+  "mag_i2c_address": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "119"
+  },
+  "mag_spi_device": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "0"
+  },
+  "mag_hardware": {
+   "default": "NONE",
+   "scope": "master",
+   "values": [
+    "AUTO",
+    "NONE",
+    "HMC5883",
+    "AK8975",
+    "AK8963",
+    "QMC5883",
+    "LIS2MDL",
+    "LIS3MDL",
+    "MPU925X_AK8963",
+    "IST8310"
+   ]
+  },
+  "mag_calibration": {
+   "default": "0,0,0",
+   "scope": "master",
+   "array_length": 3
+  },
+  "baro_bustype": {
+   "default": "NONE",
+   "scope": "master",
+   "values": [
+    "NONE",
+    "I2C",
+    "SPI",
+    "SLAVE"
+   ]
+  },
+  "baro_spi_device": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "5"
+  },
+  "baro_i2c_device": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "5"
+  },
+  "baro_i2c_address": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "119"
+  },
+  "baro_hardware": {
+   "default": "NONE",
+   "scope": "master",
+   "values": [
+    "AUTO",
+    "NONE",
+    "BMP085",
+    "MS5611",
+    "BMP280",
+    "LPS",
+    "QMP6988",
+    "BMP388",
+    "DPS310",
+    "2SMPB_02B",
+    "LPS22DF",
+    "VIRTUAL"
+   ]
+  },
+  "mid_rc": {
+   "default": "1500",
+   "scope": "master",
+   "min": "1200",
+   "max": "1700"
+  },
+  "min_check": {
+   "default": "1050",
+   "scope": "master",
+   "min": "750",
+   "max": "2250"
+  },
+  "max_check": {
+   "default": "1900",
+   "scope": "master",
+   "min": "750",
+   "max": "2250"
+  },
+  "rssi_channel": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "18"
+  },
+  "rssi_src_frame_errors": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "rssi_scale": {
+   "default": "100",
+   "scope": "master",
+   "min": "1",
+   "max": "255"
+  },
+  "rssi_offset": {
+   "default": "0",
+   "scope": "master",
+   "min": "-100",
+   "max": "100"
+  },
+  "rssi_invert": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "rssi_src_frame_lpf_period": {
+   "default": "30",
+   "scope": "master",
+   "min": "0",
+   "max": "255"
+  },
+  "rssi_smoothing": {
+   "default": "125",
+   "scope": "master",
+   "min": "0",
+   "max": "255"
+  },
+  "rc_smoothing": {
+   "default": "ON",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "rc_smoothing_auto_factor": {
+   "default": "30",
+   "scope": "master",
+   "min": "0",
+   "max": "250"
+  },
+  "rc_smoothing_auto_factor_throttle": {
+   "default": "30",
+   "scope": "master",
+   "min": "0",
+   "max": "250"
+  },
+  "rc_smoothing_setpoint_cutoff": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "255"
+  },
+  "rc_smoothing_throttle_cutoff": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "255"
+  },
+  "rc_smoothing_debug_axis": {
+   "default": "ROLL",
+   "scope": "master",
+   "values": [
+    "ROLL",
+    "PITCH",
+    "YAW",
+    "THROTTLE"
+   ]
+  },
+  "fpv_mix_degrees": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "90"
+  },
+  "max_aux_channels": {
+   "default": "6",
+   "scope": "master",
+   "min": "0",
+   "max": "14"
+  },
+  "airmode_start_throttle_percent": {
+   "default": "25",
+   "scope": "master",
+   "min": "0",
+   "max": "100"
+  },
+  "rx_min_usec": {
+   "default": "885",
+   "scope": "master",
+   "min": "750",
+   "max": "2250"
+  },
+  "rx_max_usec": {
+   "default": "2115",
+   "scope": "master",
+   "min": "750",
+   "max": "2250"
+  },
+  "serialrx_halfduplex": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "msp_override_channels_mask": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "262143"
+  },
+  "msp_override_failsafe": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "blackbox_sample_rate": {
+   "default": "1/4",
+   "scope": "master",
+   "values": [
+    "1/1",
+    "1/2",
+    "1/4",
+    "1/8",
+    "1/16"
+   ]
+  },
+  "blackbox_device": {
+   "default": "NONE",
+   "scope": "master",
+   "values": [
+    "NONE",
+    "SPIFLASH",
+    "SDCARD",
+    "SERIAL",
+    "VIRTUAL"
+   ]
+  },
+  "blackbox_disable_pids": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "blackbox_disable_rc": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "blackbox_disable_setpoint": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "blackbox_disable_bat": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "blackbox_disable_mag": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "blackbox_disable_alt": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "blackbox_disable_rssi": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "blackbox_disable_gyro": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "blackbox_disable_gyrounfilt": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "blackbox_disable_acc": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "blackbox_disable_attitude": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "blackbox_disable_debug": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "blackbox_disable_motors": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "blackbox_mode": {
+   "default": "NORMAL",
+   "scope": "master",
+   "values": [
+    "NORMAL",
+    "MOTOR_TEST",
+    "ALWAYS"
+   ]
+  },
+  "blackbox_high_resolution": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "max_throttle": {
+   "default": "2000",
+   "scope": "master",
+   "min": "750",
+   "max": "2250"
+  },
+  "min_command": {
+   "default": "1000",
+   "scope": "master",
+   "min": "750",
+   "max": "2250"
+  },
+  "motor_kv": {
+   "default": "1960",
+   "scope": "master",
+   "min": "1",
+   "max": "40000"
+  },
+  "motor_idle": {
+   "default": "550",
+   "scope": "master",
+   "min": "0",
+   "max": "2000"
+  },
+  "use_unsynced_pwm": {
+   "default": "ON",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "motor_pwm_protocol": {
+   "default": "PWM",
+   "scope": "master",
+   "values": [
+    "PWM",
+    "ONESHOT125",
+    "ONESHOT42",
+    "MULTISHOT",
+    "BRUSHED",
+    "DSHOT150",
+    "DSHOT300",
+    "DSHOT600",
+    "PROSHOT1000",
+    "DISABLED"
+   ]
+  },
+  "motor_pwm_rate": {
+   "default": "480",
+   "scope": "master",
+   "min": "200",
+   "max": "32000"
+  },
+  "motor_pwm_inversion": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "motor_poles": {
+   "default": "14",
+   "scope": "master",
+   "min": "4",
+   "max": "255"
+  },
+  "motor_output_reordering": {
+   "default": "0,1,2,3,4,5,6,7",
+   "scope": "master",
+   "array_length": 8
+  },
+  "thr_corr_value": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "150"
+  },
+  "thr_corr_angle": {
+   "default": "800",
+   "scope": "master",
+   "min": "1",
+   "max": "900"
+  },
+  "failsafe_delay": {
+   "default": "15",
+   "scope": "master",
+   "min": "1",
+   "max": "200"
+  },
+  "failsafe_landing_time": {
+   "default": "60",
+   "scope": "master",
+   "min": "0",
+   "max": "250"
+  },
+  "failsafe_throttle": {
+   "default": "1000",
+   "scope": "master",
+   "min": "750",
+   "max": "2250"
+  },
+  "failsafe_switch_mode": {
+   "default": "STAGE1",
+   "scope": "master",
+   "values": [
+    "STAGE1",
+    "KILL",
+    "STAGE2"
+   ]
+  },
+  "failsafe_throttle_low_delay": {
+   "default": "100",
+   "scope": "master",
+   "min": "0",
+   "max": "300"
+  },
+  "failsafe_procedure": {
+   "default": "DROP",
+   "scope": "master",
+   "values": [
+    "AUTO-LAND",
+    "DROP",
+    "GPS-RESCUE"
+   ]
+  },
+  "failsafe_recovery_delay": {
+   "default": "5",
+   "scope": "master",
+   "min": "1",
+   "max": "200"
+  },
+  "failsafe_stick_threshold": {
+   "default": "30",
+   "scope": "master",
+   "min": "0",
+   "max": "50"
+  },
+  "align_board_roll": {
+   "default": "0",
+   "scope": "master",
+   "min": "-180",
+   "max": "360"
+  },
+  "align_board_pitch": {
+   "default": "0",
+   "scope": "master",
+   "min": "-180",
+   "max": "360"
+  },
+  "align_board_yaw": {
+   "default": "0",
+   "scope": "master",
+   "min": "-180",
+   "max": "360"
+  },
+  "bat_capacity": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "20000"
+  },
+  "vbat_max_cell_voltage": {
+   "default": "430",
+   "scope": "master",
+   "min": "100",
+   "max": "500"
+  },
+  "vbat_full_cell_voltage": {
+   "default": "410",
+   "scope": "master",
+   "min": "100",
+   "max": "500"
+  },
+  "vbat_min_cell_voltage": {
+   "default": "330",
+   "scope": "master",
+   "min": "100",
+   "max": "500"
+  },
+  "vbat_warning_cell_voltage": {
+   "default": "350",
+   "scope": "master",
+   "min": "100",
+   "max": "500"
+  },
+  "vbat_hysteresis": {
+   "default": "1",
+   "scope": "master",
+   "min": "0",
+   "max": "250"
+  },
+  "current_meter": {
+   "default": "VIRTUAL",
+   "scope": "master",
+   "values": [
+    "NONE",
+    "ADC",
+    "VIRTUAL",
+    "ESC",
+    "MSP"
+   ]
+  },
+  "battery_meter": {
+   "default": "NONE",
+   "scope": "master",
+   "values": [
+    "NONE",
+    "ADC",
+    "ESC"
+   ]
+  },
+  "vbat_detect_cell_voltage": {
+   "default": "300",
+   "scope": "master",
+   "min": "0",
+   "max": "2000"
+  },
+  "use_vbat_alerts": {
+   "default": "ON",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "use_cbat_alerts": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "cbat_alert_percent": {
+   "default": "10",
+   "scope": "master",
+   "min": "0",
+   "max": "100"
+  },
+  "vbat_cutoff_percent": {
+   "default": "100",
+   "scope": "master",
+   "min": "0",
+   "max": "100"
+  },
+  "force_battery_cell_count": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "24"
+  },
+  "vbat_display_lpf_period": {
+   "default": "30",
+   "scope": "master",
+   "min": "1",
+   "max": "255"
+  },
+  "vbat_sag_lpf_period": {
+   "default": "2",
+   "scope": "master",
+   "min": "1",
+   "max": "255"
+  },
+  "ibat_lpf_period": {
+   "default": "10",
+   "scope": "master",
+   "min": "0",
+   "max": "255"
+  },
+  "vbat_duration_for_warning": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "150"
+  },
+  "vbat_duration_for_critical": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "150"
+  },
+  "vbat_scale": {
+   "default": "110",
+   "scope": "master",
+   "min": "0",
+   "max": "255"
+  },
+  "vbat_divider": {
+   "default": "10",
+   "scope": "master",
+   "min": "1",
+   "max": "255"
+  },
+  "vbat_multiplier": {
+   "default": "1",
+   "scope": "master",
+   "min": "1",
+   "max": "255"
+  },
+  "ibata_scale": {
+   "default": "400",
+   "scope": "master",
+   "min": "-16000",
+   "max": "16000"
+  },
+  "ibata_offset": {
+   "default": "0",
+   "scope": "master",
+   "min": "-32000",
+   "max": "32000"
+  },
+  "ibatv_scale": {
+   "default": "0",
+   "scope": "master",
+   "min": "-16000",
+   "max": "16000"
+  },
+  "ibatv_offset": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "16000"
+  },
+  "yaw_motors_reversed": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "mixer_type": {
+   "default": "LEGACY",
+   "scope": "master",
+   "values": [
+    "LEGACY",
+    "LINEAR",
+    "DYNAMIC",
+    "EZLANDING"
+   ]
+  },
+  "crashflip_motor_percent": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "100"
+  },
+  "crashflip_rate": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "250"
+  },
+  "crashflip_auto_rearm": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "3d_deadband_low": {
+   "default": "1406",
+   "scope": "master",
+   "min": "750",
+   "max": "1500"
+  },
+  "3d_deadband_high": {
+   "default": "1514",
+   "scope": "master",
+   "min": "1500",
+   "max": "2250"
+  },
+  "3d_neutral": {
+   "default": "1460",
+   "scope": "master",
+   "min": "750",
+   "max": "2250"
+  },
+  "3d_deadband_throttle": {
+   "default": "50",
+   "scope": "master",
+   "min": "1",
+   "max": "100"
+  },
+  "3d_limit_low": {
+   "default": "1000",
+   "scope": "master",
+   "min": "750",
+   "max": "1500"
+  },
+  "3d_limit_high": {
+   "default": "2000",
+   "scope": "master",
+   "min": "1500",
+   "max": "2250"
+  },
+  "3d_switched_mode": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "rateprofile_name": {
+   "default": "-",
+   "scope": "rate_profile",
+   "string_length": "1 - 8"
+  },
+  "thr_mid": {
+   "default": "50",
+   "scope": "rate_profile",
+   "min": "0",
+   "max": "100"
+  },
+  "thr_expo": {
+   "default": "0",
+   "scope": "rate_profile",
+   "min": "0",
+   "max": "100"
+  },
+  "thr_hover": {
+   "default": "50",
+   "scope": "rate_profile",
+   "min": "0",
+   "max": "100"
+  },
+  "rates_type": {
+   "default": "ACTUAL",
+   "scope": "rate_profile",
+   "values": [
+    "BETAFLIGHT",
+    "RACEFLIGHT",
+    "KISS",
+    "ACTUAL",
+    "QUICK"
+   ]
+  },
+  "quickrates_rc_expo": {
+   "default": "OFF",
+   "scope": "rate_profile",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "roll_rc_rate": {
+   "default": "7",
+   "scope": "rate_profile",
+   "min": "1",
+   "max": "255"
+  },
+  "pitch_rc_rate": {
+   "default": "7",
+   "scope": "rate_profile",
+   "min": "1",
+   "max": "255"
+  },
+  "yaw_rc_rate": {
+   "default": "7",
+   "scope": "rate_profile",
+   "min": "1",
+   "max": "255"
+  },
+  "roll_expo": {
+   "default": "0",
+   "scope": "rate_profile",
+   "min": "0",
+   "max": "100"
+  },
+  "pitch_expo": {
+   "default": "0",
+   "scope": "rate_profile",
+   "min": "0",
+   "max": "100"
+  },
+  "yaw_expo": {
+   "default": "0",
+   "scope": "rate_profile",
+   "min": "0",
+   "max": "100"
+  },
+  "roll_srate": {
+   "default": "67",
+   "scope": "rate_profile",
+   "min": "0",
+   "max": "255"
+  },
+  "pitch_srate": {
+   "default": "67",
+   "scope": "rate_profile",
+   "min": "0",
+   "max": "255"
+  },
+  "yaw_srate": {
+   "default": "67",
+   "scope": "rate_profile",
+   "min": "0",
+   "max": "255"
+  },
+  "throttle_limit_type": {
+   "default": "OFF",
+   "scope": "rate_profile",
+   "values": [
+    "OFF",
+    "SCALE",
+    "CLIP"
+   ]
+  },
+  "throttle_limit_percent": {
+   "default": "100",
+   "scope": "rate_profile",
+   "min": "25",
+   "max": "100"
+  },
+  "roll_rate_limit": {
+   "default": "1998",
+   "scope": "rate_profile",
+   "min": "200",
+   "max": "1998"
+  },
+  "pitch_rate_limit": {
+   "default": "1998",
+   "scope": "rate_profile",
+   "min": "200",
+   "max": "1998"
+  },
+  "yaw_rate_limit": {
+   "default": "1998",
+   "scope": "rate_profile",
+   "min": "200",
+   "max": "1998"
+  },
+  "reboot_character": {
+   "default": "82",
+   "scope": "master",
+   "min": "48",
+   "max": "126"
+  },
+  "serial_update_rate_hz": {
+   "default": "100",
+   "scope": "master",
+   "min": "100",
+   "max": "2000"
+  },
+  "imu_dcm_kp": {
+   "default": "2500",
+   "scope": "master",
+   "min": "0",
+   "max": "32000"
+  },
+  "imu_dcm_ki": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "32000"
+  },
+  "small_angle": {
+   "default": "25",
+   "scope": "master",
+   "min": "0",
+   "max": "180"
+  },
+  "imu_process_denom": {
+   "default": "2",
+   "scope": "master",
+   "min": "1",
+   "max": "4"
+  },
+  "mag_declination": {
+   "default": "0",
+   "scope": "master",
+   "min": "-300",
+   "max": "300"
+  },
+  "auto_disarm_delay": {
+   "default": "5",
+   "scope": "master",
+   "min": "0",
+   "max": "60"
+  },
+  "gyro_cal_on_first_arm": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "prearm_allow_rearm": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "deadband": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "32"
+  },
+  "yaw_deadband": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "100"
+  },
+  "yaw_control_reversed": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "pid_process_denom": {
+   "default": "1",
+   "scope": "master",
+   "min": "1",
+   "max": "16"
+  },
+  "runaway_takeoff_prevention": {
+   "default": "ON",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "runaway_takeoff_deactivate_delay": {
+   "default": "500",
+   "scope": "master",
+   "min": "100",
+   "max": "1000"
+  },
+  "runaway_takeoff_deactivate_throttle_percent": {
+   "default": "20",
+   "scope": "master",
+   "min": "0",
+   "max": "100"
+  },
+  "profile_name": {
+   "default": "-",
+   "scope": "pid_profile",
+   "string_length": "1 - 8"
+  },
+  "dterm_lpf1_dyn_min_hz": {
+   "default": "75",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "1000"
+  },
+  "dterm_lpf1_dyn_max_hz": {
+   "default": "150",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "1000"
+  },
+  "dterm_lpf1_dyn_expo": {
+   "default": "5",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "10"
+  },
+  "dterm_lpf1_type": {
+   "default": "PT1",
+   "scope": "pid_profile",
+   "values": [
+    "PT1",
+    "BIQUAD",
+    "PT2",
+    "PT3"
+   ]
+  },
+  "dterm_lpf1_static_hz": {
+   "default": "75",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "1000"
+  },
+  "dterm_lpf2_type": {
+   "default": "PT1",
+   "scope": "pid_profile",
+   "values": [
+    "PT1",
+    "BIQUAD",
+    "PT2",
+    "PT3"
+   ]
+  },
+  "dterm_lpf2_static_hz": {
+   "default": "150",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "1000"
+  },
+  "dterm_notch_hz": {
+   "default": "0",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "1000"
+  },
+  "dterm_notch_cutoff": {
+   "default": "0",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "1000"
+  },
+  "vbat_sag_compensation": {
+   "default": "0",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "150"
+  },
+  "pid_at_min_throttle": {
+   "default": "ON",
+   "scope": "pid_profile",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "anti_gravity_gain": {
+   "default": "80",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "anti_gravity_cutoff_hz": {
+   "default": "5",
+   "scope": "pid_profile",
+   "min": "2",
+   "max": "50"
+  },
+  "anti_gravity_p_gain": {
+   "default": "100",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "acc_limit_yaw": {
+   "default": "0",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "500"
+  },
+  "acc_limit": {
+   "default": "0",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "500"
+  },
+  "crash_dthreshold": {
+   "default": "50",
+   "scope": "pid_profile",
+   "min": "10",
+   "max": "2000"
+  },
+  "crash_gthreshold": {
+   "default": "400",
+   "scope": "pid_profile",
+   "min": "100",
+   "max": "2000"
+  },
+  "crash_setpoint_threshold": {
+   "default": "350",
+   "scope": "pid_profile",
+   "min": "50",
+   "max": "2000"
+  },
+  "crash_time": {
+   "default": "500",
+   "scope": "pid_profile",
+   "min": "100",
+   "max": "5000"
+  },
+  "crash_delay": {
+   "default": "0",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "500"
+  },
+  "crash_recovery_angle": {
+   "default": "10",
+   "scope": "pid_profile",
+   "min": "5",
+   "max": "30"
+  },
+  "crash_recovery_rate": {
+   "default": "100",
+   "scope": "pid_profile",
+   "min": "50",
+   "max": "255"
+  },
+  "crash_limit_yaw": {
+   "default": "200",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "1000"
+  },
+  "crash_recovery": {
+   "default": "OFF",
+   "scope": "pid_profile",
+   "values": [
+    "OFF",
+    "ON",
+    "BEEP",
+    "DISARM"
+   ]
+  },
+  "iterm_rotation": {
+   "default": "OFF",
+   "scope": "pid_profile",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "iterm_relax": {
+   "default": "RP",
+   "scope": "pid_profile",
+   "values": [
+    "OFF",
+    "RP",
+    "RPY",
+    "RP_INC",
+    "RPY_INC"
+   ]
+  },
+  "iterm_relax_type": {
+   "default": "SETPOINT",
+   "scope": "pid_profile",
+   "values": [
+    "GYRO",
+    "SETPOINT"
+   ]
+  },
+  "iterm_relax_cutoff": {
+   "default": "15",
+   "scope": "pid_profile",
+   "min": "1",
+   "max": "50"
+  },
+  "iterm_windup": {
+   "default": "80",
+   "scope": "pid_profile",
+   "min": "20",
+   "max": "100"
+  },
+  "pidsum_limit": {
+   "default": "500",
+   "scope": "pid_profile",
+   "min": "100",
+   "max": "1000"
+  },
+  "pidsum_limit_yaw": {
+   "default": "400",
+   "scope": "pid_profile",
+   "min": "100",
+   "max": "1000"
+  },
+  "yaw_lowpass_hz": {
+   "default": "100",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "500"
+  },
+  "throttle_boost": {
+   "default": "5",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "100"
+  },
+  "throttle_boost_cutoff": {
+   "default": "15",
+   "scope": "pid_profile",
+   "min": "5",
+   "max": "50"
+  },
+  "p_pitch": {
+   "default": "47",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "i_pitch": {
+   "default": "84",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "d_pitch": {
+   "default": "34",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "f_pitch": {
+   "default": "125",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "1000"
+  },
+  "p_roll": {
+   "default": "45",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "i_roll": {
+   "default": "80",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "d_roll": {
+   "default": "30",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "f_roll": {
+   "default": "120",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "1000"
+  },
+  "p_yaw": {
+   "default": "45",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "i_yaw": {
+   "default": "80",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "d_yaw": {
+   "default": "0",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "f_yaw": {
+   "default": "120",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "1000"
+  },
+  "angle_p_gain": {
+   "default": "50",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "200"
+  },
+  "angle_feedforward": {
+   "default": "50",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "200"
+  },
+  "angle_feedforward_smoothing_ms": {
+   "default": "80",
+   "scope": "pid_profile",
+   "min": "10",
+   "max": "250"
+  },
+  "angle_limit": {
+   "default": "60",
+   "scope": "pid_profile",
+   "min": "10",
+   "max": "80"
+  },
+  "angle_earth_ref": {
+   "default": "100",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "100"
+  },
+  "horizon_level_strength": {
+   "default": "75",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "100"
+  },
+  "horizon_limit_sticks": {
+   "default": "75",
+   "scope": "pid_profile",
+   "min": "10",
+   "max": "200"
+  },
+  "horizon_limit_degrees": {
+   "default": "135",
+   "scope": "pid_profile",
+   "min": "10",
+   "max": "250"
+  },
+  "horizon_ignore_sticks": {
+   "default": "OFF",
+   "scope": "pid_profile",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "horizon_delay_ms": {
+   "default": "500",
+   "scope": "pid_profile",
+   "min": "10",
+   "max": "5000"
+  },
+  "abs_control_gain": {
+   "default": "0",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "20"
+  },
+  "abs_control_limit": {
+   "default": "90",
+   "scope": "pid_profile",
+   "min": "10",
+   "max": "255"
+  },
+  "abs_control_error_limit": {
+   "default": "20",
+   "scope": "pid_profile",
+   "min": "1",
+   "max": "45"
+  },
+  "abs_control_cutoff": {
+   "default": "11",
+   "scope": "pid_profile",
+   "min": "1",
+   "max": "45"
+  },
+  "use_integrated_yaw": {
+   "default": "OFF",
+   "scope": "pid_profile",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "integrated_yaw_relax": {
+   "default": "200",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "255"
+  },
+  "d_max_roll": {
+   "default": "40",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "d_max_pitch": {
+   "default": "46",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "d_max_yaw": {
+   "default": "0",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "d_max_gain": {
+   "default": "37",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "100"
+  },
+  "d_max_advance": {
+   "default": "20",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "200"
+  },
+  "motor_output_limit": {
+   "default": "100",
+   "scope": "pid_profile",
+   "min": "1",
+   "max": "100"
+  },
+  "auto_profile_cell_count": {
+   "default": "0",
+   "scope": "pid_profile",
+   "min": "-1",
+   "max": "8"
+  },
+  "launch_control_mode": {
+   "default": "PITCHONLY",
+   "scope": "pid_profile",
+   "values": [
+    "NORMAL",
+    "PITCHONLY",
+    "FULL"
+   ]
+  },
+  "launch_trigger_allow_reset": {
+   "default": "ON",
+   "scope": "pid_profile",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "launch_trigger_throttle_percent": {
+   "default": "20",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "90"
+  },
+  "launch_angle_limit": {
+   "default": "0",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "80"
+  },
+  "launch_control_gain": {
+   "default": "40",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "200"
+  },
+  "thrust_linear": {
+   "default": "0",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "150"
+  },
+  "transient_throttle_limit": {
+   "default": "0",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "30"
+  },
+  "feedforward_transition": {
+   "default": "0",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "100"
+  },
+  "feedforward_averaging": {
+   "default": "2_POINT",
+   "scope": "pid_profile",
+   "values": [
+    "OFF",
+    "2_POINT",
+    "3_POINT",
+    "4_POINT"
+   ]
+  },
+  "feedforward_smooth_factor": {
+   "default": "65",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "95"
+  },
+  "feedforward_jitter_factor": {
+   "default": "7",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "20"
+  },
+  "feedforward_boost": {
+   "default": "15",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "50"
+  },
+  "feedforward_max_rate_limit": {
+   "default": "90",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "200"
+  },
+  "feedforward_yaw_hold_gain": {
+   "default": "15",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "100"
+  },
+  "feedforward_yaw_hold_time": {
+   "default": "100",
+   "scope": "pid_profile",
+   "min": "10",
+   "max": "250"
+  },
+  "level_race_mode": {
+   "default": "OFF",
+   "scope": "pid_profile",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "simplified_pids_mode": {
+   "default": "RPY",
+   "scope": "pid_profile",
+   "values": [
+    "OFF",
+    "RP",
+    "RPY"
+   ]
+  },
+  "simplified_master_multiplier": {
+   "default": "100",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "200"
+  },
+  "simplified_i_gain": {
+   "default": "100",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "200"
+  },
+  "simplified_d_gain": {
+   "default": "100",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "200"
+  },
+  "simplified_pi_gain": {
+   "default": "100",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "200"
+  },
+  "simplified_d_max_gain": {
+   "default": "100",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "200"
+  },
+  "simplified_feedforward_gain": {
+   "default": "100",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "200"
+  },
+  "simplified_pitch_d_gain": {
+   "default": "100",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "200"
+  },
+  "simplified_pitch_pi_gain": {
+   "default": "100",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "200"
+  },
+  "simplified_dterm_filter": {
+   "default": "ON",
+   "scope": "pid_profile",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "simplified_dterm_filter_multiplier": {
+   "default": "100",
+   "scope": "pid_profile",
+   "min": "10",
+   "max": "200"
+  },
+  "simplified_gyro_filter": {
+   "default": "ON",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "simplified_gyro_filter_multiplier": {
+   "default": "100",
+   "scope": "master",
+   "min": "10",
+   "max": "200"
+  },
+  "tpa_mode": {
+   "default": "D",
+   "scope": "pid_profile",
+   "values": [
+    "PD",
+    "D"
+   ]
+  },
+  "tpa_rate": {
+   "default": "65",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "100"
+  },
+  "tpa_breakpoint": {
+   "default": "1350",
+   "scope": "pid_profile",
+   "min": "1000",
+   "max": "2000"
+  },
+  "tpa_low_rate": {
+   "default": "20",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "100"
+  },
+  "tpa_low_breakpoint": {
+   "default": "1050",
+   "scope": "pid_profile",
+   "min": "1000",
+   "max": "2000"
+  },
+  "tpa_low_always": {
+   "default": "OFF",
+   "scope": "pid_profile",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "ez_landing_threshold": {
+   "default": "25",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "200"
+  },
+  "ez_landing_limit": {
+   "default": "15",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "75"
+  },
+  "ez_landing_speed": {
+   "default": "50",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "landing_disarm_threshold": {
+   "default": "0",
+   "scope": "pid_profile",
+   "min": "0",
+   "max": "250"
+  },
+  "task_statistics": {
+   "default": "ON",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "debug_mode": {
+   "default": "NONE",
+   "scope": "master",
+   "values": [
+    "NONE",
+    "CYCLETIME",
+    "BATTERY",
+    "GYRO_FILTERED",
+    "ACCELEROMETER",
+    "PIDLOOP",
+    "RC_INTERPOLATION",
+    "ANGLERATE",
+    "ESC_SENSOR",
+    "SCHEDULER",
+    "STACK",
+    "ESC_SENSOR_RPM",
+    "ESC_SENSOR_TMP",
+    "ALTITUDE",
+    "FFT",
+    "FFT_TIME",
+    "FFT_FREQ",
+    "RX_FRSKY_SPI",
+    "RX_SFHSS_SPI",
+    "GYRO_RAW",
+    "MULTI_GYRO_RAW",
+    "MULTI_GYRO_DIFF",
+    "MAX7456_SIGNAL",
+    "MAX7456_SPICLOCK",
+    "SBUS",
+    "FPORT",
+    "RANGEFINDER",
+    "RANGEFINDER_QUALITY",
+    "OPTICALFLOW",
+    "LIDAR_TF",
+    "ADC_INTERNAL",
+    "RUNAWAY_TAKEOFF",
+    "SDIO",
+    "CURRENT_SENSOR",
+    "USB",
+    "SMARTAUDIO",
+    "RTH",
+    "ITERM_RELAX",
+    "ACRO_TRAINER",
+    "RC_SMOOTHING",
+    "RX_SIGNAL_LOSS",
+    "RC_SMOOTHING_RATE",
+    "ANTI_GRAVITY",
+    "DYN_LPF",
+    "RX_SPEKTRUM_SPI",
+    "DSHOT_RPM_TELEMETRY",
+    "RPM_FILTER",
+    "D_MAX",
+    "AC_CORRECTION",
+    "AC_ERROR",
+    "MULTI_GYRO_SCALED",
+    "DSHOT_RPM_ERRORS",
+    "CRSF_LINK_STATISTICS_UPLINK",
+    "CRSF_LINK_STATISTICS_PWR",
+    "CRSF_LINK_STATISTICS_DOWN",
+    "BARO",
+    "AUTOPILOT_ALTITUDE",
+    "DYN_IDLE",
+    "FEEDFORWARD_LIMIT",
+    "FEEDFORWARD",
+    "BLACKBOX_OUTPUT",
+    "GYRO_SAMPLE",
+    "RX_TIMING",
+    "D_LPF",
+    "VTX_TRAMP",
+    "GHST",
+    "GHST_MSP",
+    "SCHEDULER_DETERMINISM",
+    "TIMING_ACCURACY",
+    "RX_EXPRESSLRS_SPI",
+    "RX_EXPRESSLRS_PHASELOCK",
+    "RX_STATE_TIME",
+    "GPS_RESCUE_VELOCITY",
+    "GPS_RESCUE_HEADING",
+    "GPS_RESCUE_TRACKING",
+    "GPS_CONNECTION",
+    "ATTITUDE",
+    "VTX_MSP",
+    "GPS_DOP",
+    "FAILSAFE",
+    "GYRO_CALIBRATION",
+    "ANGLE_MODE",
+    "ANGLE_TARGET",
+    "CURRENT_ANGLE",
+    "DSHOT_TELEMETRY_COUNTS",
+    "RPM_LIMIT",
+    "RC_STATS",
+    "MAG_CALIB",
+    "MAG_TASK_RATE",
+    "EZLANDING",
+    "TPA",
+    "S_TERM",
+    "SPA",
+    "TASK",
+    "GIMBAL",
+    "WING_SETPOINT",
+    "AUTOPILOT_POSITION",
+    "CHIRP",
+    "FLASH_TEST_PRBS",
+    "MAVLINK_TELEMETRY"
+   ]
+  },
+  "rate_6pos_switch": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "pwr_on_arm_grace": {
+   "default": "5",
+   "scope": "master",
+   "min": "0",
+   "max": "30"
+  },
+  "enable_stick_arming": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "rcdevice_init_dev_attempts": {
+   "default": "6",
+   "scope": "master",
+   "min": "0",
+   "max": "10"
+  },
+  "rcdevice_init_dev_attempt_interval": {
+   "default": "1000",
+   "scope": "master",
+   "min": "0",
+   "max": "5000"
+  },
+  "rcdevice_protocol_version": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "1"
+  },
+  "rcdevice_feature": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "65535"
+  },
+  "gyro_1_bustype": {
+   "default": "NONE",
+   "scope": "master",
+   "values": [
+    "NONE",
+    "I2C",
+    "SPI",
+    "SLAVE"
+   ]
+  },
+  "gyro_1_spibus": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "0"
+  },
+  "gyro_1_i2c_address": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "119"
+  },
+  "scheduler_relax_rx": {
+   "default": "25",
+   "scope": "master",
+   "min": "0",
+   "max": "500"
+  },
+  "scheduler_relax_osd": {
+   "default": "25",
+   "scope": "master",
+   "min": "0",
+   "max": "500"
+  },
+  "scheduler_debug_task": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "17"
+  },
+  "serialmsp_halfduplex": {
+   "default": "OFF",
+   "scope": "master",
+   "values": [
+    "OFF",
+    "ON"
+   ]
+  },
+  "timezone_offset_minutes": {
+   "default": "0",
+   "scope": "master",
+   "min": "-780",
+   "max": "780"
+  },
+  "stats_min_armed_time_s": {
+   "default": "-1",
+   "scope": "master",
+   "min": "-1",
+   "max": "127"
+  },
+  "stats_total_flights": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "4294967295"
+  },
+  "stats_total_time_s": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "4294967295"
+  },
+  "stats_total_dist_m": {
+   "default": "0",
+   "scope": "master",
+   "min": "0",
+   "max": "4294967295"
+  },
+  "stats_save_move_limit": {
+   "default": "20",
+   "scope": "master",
+   "min": "0",
+   "max": "255"
+  },
+  "craft_name": {
+   "default": "-",
+   "scope": "master",
+   "string_length": "1 - 16"
+  },
+  "altitude_source": {
+   "default": "DEFAULT",
+   "scope": "master",
+   "values": [
+    "DEFAULT",
+    "BARO_ONLY",
+    "GPS_ONLY"
+   ]
+  },
+  "altitude_prefer_baro": {
+   "default": "100",
+   "scope": "master",
+   "min": "0",
+   "max": "100"
+  },
+  "altitude_lpf": {
+   "default": "300",
+   "scope": "master",
+   "min": "10",
+   "max": "1000"
+  },
+  "altitude_d_lpf": {
+   "default": "100",
+   "scope": "master",
+   "min": "10",
+   "max": "1000"
+  },
+  "ap_landing_altitude_m": {
+   "default": "4",
+   "scope": "master",
+   "min": "0",
+   "max": "200"
+  },
+  "ap_hover_throttle": {
+   "default": "1275",
+   "scope": "master",
+   "min": "1100",
+   "max": "1700"
+  },
+  "ap_throttle_min": {
+   "default": "1100",
+   "scope": "master",
+   "min": "1050",
+   "max": "1400"
+  },
+  "ap_throttle_max": {
+   "default": "1700",
+   "scope": "master",
+   "min": "1400",
+   "max": "2000"
+  },
+  "ap_altitude_p": {
+   "default": "15",
+   "scope": "master",
+   "min": "0",
+   "max": "200"
+  },
+  "ap_altitude_i": {
+   "default": "15",
+   "scope": "master",
+   "min": "0",
+   "max": "200"
+  },
+  "ap_altitude_d": {
+   "default": "15",
+   "scope": "master",
+   "min": "0",
+   "max": "200"
+  },
+  "ap_altitude_f": {
+   "default": "15",
+   "scope": "master",
+   "min": "0",
+   "max": "200"
+  },
+  "ap_position_p": {
+   "default": "30",
+   "scope": "master",
+   "min": "0",
+   "max": "200"
+  },
+  "ap_position_i": {
+   "default": "30",
+   "scope": "master",
+   "min": "0",
+   "max": "200"
+  },
+  "ap_position_d": {
+   "default": "30",
+   "scope": "master",
+   "min": "0",
+   "max": "200"
+  },
+  "ap_position_a": {
+   "default": "30",
+   "scope": "master",
+   "min": "0",
+   "max": "200"
+  },
+  "ap_position_cutoff": {
+   "default": "80",
+   "scope": "master",
+   "min": "10",
+   "max": "250"
+  },
+  "ap_max_angle": {
+   "default": "50",
+   "scope": "master",
+   "min": "10",
+   "max": "70"
+  },
+  "box_user_1_name": {
+   "default": "-",
+   "scope": "master",
+   "string_length": "1 - 16"
+  },
+  "box_user_2_name": {
+   "default": "-",
+   "scope": "master",
+   "string_length": "1 - 16"
+  },
+  "box_user_3_name": {
+   "default": "-",
+   "scope": "master",
+   "string_length": "1 - 16"
+  },
+  "box_user_4_name": {
+   "default": "-",
+   "scope": "master",
+   "string_length": "1 - 16"
+  }
+ },
+ "dump_all": "dump all\r\n\r\n# version\r\n# Betaflight / SITL (SITL) 2025.12.5 Sep 13 2026 / 21:51:00 (7348054f2) MSP API: 1.47\r\n\r\n# start the command batch\r\nbatch start\r\n\r\nboard_name \r\nmanufacturer_id \r\nmcu_id 000000000000000100000002\r\nsignature \r\n\r\n# name: -\r\n\r\n# feature\r\nfeature -RX_PPM\r\nfeature -INFLIGHT_ACC_CAL\r\nfeature -RX_SERIAL\r\nfeature -MOTOR_STOP\r\nfeature -SERVO_TILT\r\nfeature -SOFTSERIAL\r\nfeature -GPS\r\nfeature -OPTICALFLOW\r\nfeature -RANGEFINDER\r\nfeature -TELEMETRY\r\nfeature -3D\r\nfeature -RX_PARALLEL_PWM\r\nfeature -RSSI_ADC\r\nfeature -LED_STRIP\r\nfeature -DISPLAY\r\nfeature -OSD\r\nfeature -CHANNEL_FORWARDING\r\nfeature -TRANSPONDER\r\nfeature -AIRMODE\r\nfeature -RX_SPI\r\nfeature -ESC_SENSOR\r\nfeature -ANTI_GRAVITY\r\nfeature AIRMODE\r\nfeature ANTI_GRAVITY\r\n\r\n# serial\r\nserial UART1 1 115200 57600 0 115200\r\nserial UART2 0 115200 57600 0 115200\r\nserial UART3 0 115200 57600 0 115200\r\nserial UART4 0 115200 57600 0 115200\r\nserial UART5 0 115200 57600 0 115200\r\nserial UART6 0 115200 57600 0 115200\r\nserial UART7 0 115200 57600 0 115200\r\nserial UART8 0 115200 57600 0 115200\r\n\r\n# mixer\r\nmixer QUADX\r\n\r\nmmix reset\r\n\r\n\r\n# map\r\nmap AETR1234\r\n\r\n# aux\r\naux 0 0 0 900 900 0 0\r\naux 1 0 0 900 900 0 0\r\naux 2 0 0 900 900 0 0\r\naux 3 0 0 900 900 0 0\r\naux 4 0 0 900 900 0 0\r\naux 5 0 0 900 900 0 0\r\naux 6 0 0 900 900 0 0\r\naux 7 0 0 900 900 0 0\r\naux 8 0 0 900 900 0 0\r\naux 9 0 0 900 900 0 0\r\naux 10 0 0 900 900 0 0\r\naux 11 0 0 900 900 0 0\r\naux 12 0 0 900 900 0 0\r\naux 13 0 0 900 900 0 0\r\naux 14 0 0 900 900 0 0\r\naux 15 0 0 900 900 0 0\r\naux 16 0 0 900 900 0 0\r\naux 17 0 0 900 900 0 0\r\naux 18 0 0 900 900 0 0\r\naux 19 0 0 900 900 0 0\r\n\r\n# adjrange\r\nadjrange 0 0 0 900 900 0 0 0 0\r\nadjrange 1 0 0 900 900 0 0 0 0\r\nadjrange 2 0 0 900 900 0 0 0 0\r\nadjrange 3 0 0 900 900 0 0 0 0\r\nadjrange 4 0 0 900 900 0 0 0 0\r\nadjrange 5 0 0 900 900 0 0 0 0\r\nadjrange 6 0 0 900 900 0 0 0 0\r\nadjrange 7 0 0 900 900 0 0 0 0\r\nadjrange 8 0 0 900 900 0 0 0 0\r\nadjrange 9 0 0 900 900 0 0 0 0\r\nadjrange 10 0 0 900 900 0 0 0 0\r\nadjrange 11 0 0 900 900 0 0 0 0\r\nadjrange 12 0 0 900 900 0 0 0 0\r\nadjrange 13 0 0 900 900 0 0 0 0\r\nadjrange 14 0 0 900 900 0 0 0 0\r\nadjrange 15 0 0 900 900 0 0 0 0\r\nadjrange 16 0 0 900 900 0 0 0 0\r\nadjrange 17 0 0 900 900 0 0 0 0\r\nadjrange 18 0 0 900 900 0 0 0 0\r\nadjrange 19 0 0 900 900 0 0 0 0\r\nadjrange 20 0 0 900 900 0 0 0 0\r\nadjrange 21 0 0 900 900 0 0 0 0\r\nadjrange 22 0 0 900 900 0 0 0 0\r\nadjrange 23 0 0 900 900 0 0 0 0\r\nadjrange 24 0 0 900 900 0 0 0 0\r\nadjrange 25 0 0 900 900 0 0 0 0\r\nadjrange 26 0 0 900 900 0 0 0 0\r\nadjrange 27 0 0 900 900 0 0 0 0\r\nadjrange 28 0 0 900 900 0 0 0 0\r\nadjrange 29 0 0 900 900 0 0 0 0\r\n\r\n# rxrange\r\nrxrange 0 1000 2000\r\nrxrange 1 1000 2000\r\nrxrange 2 1000 2000\r\nrxrange 3 1000 2000\r\n\r\n# rxfail\r\nrxfail 0 a\r\nrxfail 1 a\r\nrxfail 2 a\r\nrxfail 3 a\r\nrxfail 4 h\r\nrxfail 5 h\r\nrxfail 6 h\r\nrxfail 7 h\r\nrxfail 8 h\r\nrxfail 9 h\r\nrxfail 10 h\r\nrxfail 11 h\r\nrxfail 12 h\r\nrxfail 13 h\r\nrxfail 14 h\r\nrxfail 15 h\r\nrxfail 16 h\r\nrxfail 17 h\r\n\r\n# master\r\nset gyro_hardware_lpf = NORMAL\r\nset gyro_lpf1_type = PT1\r\nset gyro_lpf1_static_hz = 250\r\nset gyro_lpf2_type = PT1\r\nset gyro_lpf2_static_hz = 500\r\nset gyro_notch1_hz = 0\r\nset gyro_notch1_cutoff = 0\r\nset gyro_notch2_hz = 0\r\nset gyro_notch2_cutoff = 0\r\nset gyro_calib_duration = 125\r\nset gyro_calib_noise_limit = 48\r\nset gyro_offset_yaw = 0\r\nset gyro_overflow_detect = ALL\r\nset yaw_spin_recovery = AUTO\r\nset yaw_spin_threshold = 1950\r\nset gyro_lpf1_dyn_min_hz = 250\r\nset gyro_lpf1_dyn_max_hz = 500\r\nset gyro_lpf1_dyn_expo = 5\r\nset gyro_filter_debug_axis = ROLL\r\nset acc_hardware = AUTO\r\nset acc_lpf_hz = 25\r\nset acc_trim_pitch = 0\r\nset acc_trim_roll = 0\r\nset acc_calibration = 0,0,0,0\r\nset align_mag = DEFAULT\r\nset mag_align_roll = 0\r\nset mag_align_pitch = 0\r\nset mag_align_yaw = 0\r\nset mag_bustype = NONE\r\nset mag_i2c_device = 0\r\nset mag_i2c_address = 0\r\nset mag_spi_device = 0\r\nset mag_hardware = NONE\r\nset mag_calibration = 0,0,0\r\nset baro_bustype = NONE\r\nset baro_spi_device = 0\r\nset baro_i2c_device = 0\r\nset baro_i2c_address = 0\r\nset baro_hardware = NONE\r\nset mid_rc = 1500\r\nset min_check = 1050\r\nset max_check = 1900\r\nset rssi_channel = 0\r\nset rssi_src_frame_errors = OFF\r\nset rssi_scale = 100\r\nset rssi_offset = 0\r\nset rssi_invert = OFF\r\nset rssi_src_frame_lpf_period = 30\r\nset rssi_smoothing = 125\r\nset rc_smoothing = ON\r\nset rc_smoothing_auto_factor = 30\r\nset rc_smoothing_auto_factor_throttle = 30\r\nset rc_smoothing_setpoint_cutoff = 0\r\nset rc_smoothing_throttle_cutoff = 0\r\nset rc_smoothing_debug_axis = ROLL\r\nset fpv_mix_degrees = 0\r\nset max_aux_channels = 6\r\nset airmode_start_throttle_percent = 25\r\nset rx_min_usec = 885\r\nset rx_max_usec = 2115\r\nset serialrx_halfduplex = OFF\r\nset msp_override_channels_mask = 0\r\nset msp_override_failsafe = OFF\r\nset blackbox_sample_rate = 1/4\r\nset blackbox_device = NONE\r\nset blackbox_disable_pids = OFF\r\nset blackbox_disable_rc = OFF\r\nset blackbox_disable_setpoint = OFF\r\nset blackbox_disable_bat = OFF\r\nset blackbox_disable_mag = OFF\r\nset blackbox_disable_alt = OFF\r\nset blackbox_disable_rssi = OFF\r\nset blackbox_disable_gyro = OFF\r\nset blackbox_disable_gyrounfilt = OFF\r\nset blackbox_disable_acc = OFF\r\nset blackbox_disable_attitude = OFF\r\nset blackbox_disable_debug = OFF\r\nset blackbox_disable_motors = OFF\r\nset blackbox_mode = NORMAL\r\nset blackbox_high_resolution = OFF\r\nset max_throttle = 2000\r\nset min_command = 1000\r\nset motor_kv = 1960\r\nset motor_idle = 550\r\nset use_unsynced_pwm = ON\r\nset motor_pwm_protocol = PWM\r\nset motor_pwm_rate = 480\r\nset motor_pwm_inversion = OFF\r\nset motor_poles = 14\r\nset motor_output_reordering = 0,1,2,3,4,5,6,7\r\nset thr_corr_value = 0\r\nset thr_corr_angle = 800\r\nset failsafe_delay = 15\r\nset failsafe_landing_time = 60\r\nset failsafe_throttle = 1000\r\nset failsafe_switch_mode = STAGE1\r\nset failsafe_throttle_low_delay = 100\r\nset failsafe_procedure = DROP\r\nset failsafe_recovery_delay = 5\r\nset failsafe_stick_threshold = 30\r\nset align_board_roll = 0\r\nset align_board_pitch = 0\r\nset align_board_yaw = 0\r\nset bat_capacity = 0\r\nset vbat_max_cell_voltage = 430\r\nset vbat_full_cell_voltage = 410\r\nset vbat_min_cell_voltage = 330\r\nset vbat_warning_cell_voltage = 350\r\nset vbat_hysteresis = 1\r\nset current_meter = VIRTUAL\r\nset battery_meter = NONE\r\nset vbat_detect_cell_voltage = 300\r\nset use_vbat_alerts = ON\r\nset use_cbat_alerts = OFF\r\nset cbat_alert_percent = 10\r\nset vbat_cutoff_percent = 100\r\nset force_battery_cell_count = 0\r\nset vbat_display_lpf_period = 30\r\nset vbat_sag_lpf_period = 2\r\nset ibat_lpf_period = 10\r\nset vbat_duration_for_warning = 0\r\nset vbat_duration_for_critical = 0\r\nset vbat_scale = 110\r\nset vbat_divider = 10\r\nset vbat_multiplier = 1\r\nset ibata_scale = 400\r\nset ibata_offset = 0\r\nset ibatv_scale = 0\r\nset ibatv_offset = 0\r\nset yaw_motors_reversed = OFF\r\nset mixer_type = LEGACY\r\nset crashflip_motor_percent = 0\r\nset crashflip_rate = 0\r\nset crashflip_auto_rearm = OFF\r\nset 3d_deadband_low = 1406\r\nset 3d_deadband_high = 1514\r\nset 3d_neutral = 1460\r\nset 3d_deadband_throttle = 50\r\nset 3d_limit_low = 1000\r\nset 3d_limit_high = 2000\r\nset 3d_switched_mode = OFF\r\nset reboot_character = 82\r\nset serial_update_rate_hz = 100\r\nset imu_dcm_kp = 2500\r\nset imu_dcm_ki = 0\r\nset small_angle = 25\r\nset imu_process_denom = 2\r\nset mag_declination = 0\r\nset auto_disarm_delay = 5\r\nset gyro_cal_on_first_arm = OFF\r\nset prearm_allow_rearm = OFF\r\nset deadband = 0\r\nset yaw_deadband = 0\r\nset yaw_control_reversed = OFF\r\nset pid_process_denom = 1\r\nset runaway_takeoff_prevention = ON\r\nset runaway_takeoff_deactivate_delay = 500\r\nset runaway_takeoff_deactivate_throttle_percent = 20\r\nset simplified_gyro_filter = ON\r\nset simplified_gyro_filter_multiplier = 100\r\nset task_statistics = ON\r\nset debug_mode = NONE\r\nset rate_6pos_switch = OFF\r\nset pwr_on_arm_grace = 5\r\nset enable_stick_arming = OFF\r\nset rcdevice_init_dev_attempts = 6\r\nset rcdevice_init_dev_attempt_interval = 1000\r\nset rcdevice_protocol_version = 0\r\nset rcdevice_feature = 0\r\nset gyro_1_bustype = NONE\r\nset gyro_1_spibus = 0\r\nset gyro_1_i2cBus = 0\r\nset gyro_1_i2c_address = 0\r\nset scheduler_relax_rx = 25\r\nset scheduler_relax_osd = 25\r\nset scheduler_debug_task = 0\r\nset serialmsp_halfduplex = OFF\r\nset timezone_offset_minutes = 0\r\nset stats_min_armed_time_s = -1\r\nset stats_total_flights = 0\r\nset stats_total_time_s = 0\r\nset stats_total_dist_m = 0\r\nset stats_save_move_limit = 20\r\nset craft_name = -\r\nset altitude_source = DEFAULT\r\nset altitude_prefer_baro = 100\r\nset altitude_lpf = 300\r\nset altitude_d_lpf = 100\r\nset ap_landing_altitude_m = 4\r\nset ap_hover_throttle = 1275\r\nset ap_throttle_min = 1100\r\nset ap_throttle_max = 1700\r\nset ap_altitude_p = 15\r\nset ap_altitude_i = 15\r\nset ap_altitude_d = 15\r\nset ap_altitude_f = 15\r\nset ap_position_p = 30\r\nset ap_position_i = 30\r\nset ap_position_d = 30\r\nset ap_position_a = 30\r\nset ap_position_cutoff = 80\r\nset ap_max_angle = 50\r\nset box_user_1_name = -\r\nset box_user_2_name = -\r\nset box_user_3_name = -\r\nset box_user_4_name = -\r\n\r\nprofile 0\r\n\r\n# profile 0\r\nset profile_name = -\r\nset dterm_lpf1_dyn_min_hz = 75\r\nset dterm_lpf1_dyn_max_hz = 150\r\nset dterm_lpf1_dyn_expo = 5\r\nset dterm_lpf1_type = PT1\r\nset dterm_lpf1_static_hz = 75\r\nset dterm_lpf2_type = PT1\r\nset dterm_lpf2_static_hz = 150\r\nset dterm_notch_hz = 0\r\nset dterm_notch_cutoff = 0\r\nset vbat_sag_compensation = 0\r\nset pid_at_min_throttle = ON\r\nset anti_gravity_gain = 80\r\nset anti_gravity_cutoff_hz = 5\r\nset anti_gravity_p_gain = 100\r\nset acc_limit_yaw = 0\r\nset acc_limit = 0\r\nset crash_dthreshold = 50\r\nset crash_gthreshold = 400\r\nset crash_setpoint_threshold = 350\r\nset crash_time = 500\r\nset crash_delay = 0\r\nset crash_recovery_angle = 10\r\nset crash_recovery_rate = 100\r\nset crash_limit_yaw = 200\r\nset crash_recovery = OFF\r\nset iterm_rotation = OFF\r\nset iterm_relax = RP\r\nset iterm_relax_type = SETPOINT\r\nset iterm_relax_cutoff = 15\r\nset iterm_windup = 80\r\nset pidsum_limit = 500\r\nset pidsum_limit_yaw = 400\r\nset yaw_lowpass_hz = 100\r\nset throttle_boost = 5\r\nset throttle_boost_cutoff = 15\r\nset p_pitch = 47\r\nset i_pitch = 84\r\nset d_pitch = 34\r\nset f_pitch = 125\r\nset p_roll = 45\r\nset i_roll = 80\r\nset d_roll = 30\r\nset f_roll = 120\r\nset p_yaw = 45\r\nset i_yaw = 80\r\nset d_yaw = 0\r\nset f_yaw = 120\r\nset angle_p_gain = 50\r\nset angle_feedforward = 50\r\nset angle_feedforward_smoothing_ms = 80\r\nset angle_limit = 60\r\nset angle_earth_ref = 100\r\nset horizon_level_strength = 75\r\nset horizon_limit_sticks = 75\r\nset horizon_limit_degrees = 135\r\nset horizon_ignore_sticks = OFF\r\nset horizon_delay_ms = 500\r\nset abs_control_gain = 0\r\nset abs_control_limit = 90\r\nset abs_control_error_limit = 20\r\nset abs_control_cutoff = 11\r\nset use_integrated_yaw = OFF\r\nset integrated_yaw_relax = 200\r\nset d_max_roll = 40\r\nset d_max_pitch = 46\r\nset d_max_yaw = 0\r\nset d_max_gain = 37\r\nset d_max_advance = 20\r\nset motor_output_limit = 100\r\nset auto_profile_cell_count = 0\r\nset launch_control_mode = PITCHONLY\r\nset launch_trigger_allow_reset = ON\r\nset launch_trigger_throttle_percent = 20\r\nset launch_angle_limit = 0\r\nset launch_control_gain = 40\r\nset thrust_linear = 0\r\nset transient_throttle_limit = 0\r\nset feedforward_transition = 0\r\nset feedforward_averaging = 2_POINT\r\nset feedforward_smooth_factor = 65\r\nset feedforward_jitter_factor = 7\r\nset feedforward_boost = 15\r\nset feedforward_max_rate_limit = 90\r\nset feedforward_yaw_hold_gain = 15\r\nset feedforward_yaw_hold_time = 100\r\nset level_race_mode = OFF\r\nset simplified_pids_mode = RPY\r\nset simplified_master_multiplier = 100\r\nset simplified_i_gain = 100\r\nset simplified_d_gain = 100\r\nset simplified_pi_gain = 100\r\nset simplified_d_max_gain = 100\r\nset simplified_feedforward_gain = 100\r\nset simplified_pitch_d_gain = 100\r\nset simplified_pitch_pi_gain = 100\r\nset simplified_dterm_filter = ON\r\nset simplified_dterm_filter_multiplier = 100\r\nset tpa_mode = D\r\nset tpa_rate = 65\r\nset tpa_breakpoint = 1350\r\nset tpa_low_rate = 20\r\nset tpa_low_breakpoint = 1050\r\nset tpa_low_always = OFF\r\nset ez_landing_threshold = 25\r\nset ez_landing_limit = 15\r\nset ez_landing_speed = 50\r\nset landing_disarm_threshold = 0\r\n\r\nprofile 1\r\n\r\n# profile 1\r\nset profile_name = -\r\nset dterm_lpf1_dyn_min_hz = 75\r\nset dterm_lpf1_dyn_max_hz = 150\r\nset dterm_lpf1_dyn_expo = 5\r\nset dterm_lpf1_type = PT1\r\nset dterm_lpf1_static_hz = 75\r\nset dterm_lpf2_type = PT1\r\nset dterm_lpf2_static_hz = 150\r\nset dterm_notch_hz = 0\r\nset dterm_notch_cutoff = 0\r\nset vbat_sag_compensation = 0\r\nset pid_at_min_throttle = ON\r\nset anti_gravity_gain = 80\r\nset anti_gravity_cutoff_hz = 5\r\nset anti_gravity_p_gain = 100\r\nset acc_limit_yaw = 0\r\nset acc_limit = 0\r\nset crash_dthreshold = 50\r\nset crash_gthreshold = 400\r\nset crash_setpoint_threshold = 350\r\nset crash_time = 500\r\nset crash_delay = 0\r\nset crash_recovery_angle = 10\r\nset crash_recovery_rate = 100\r\nset crash_limit_yaw = 200\r\nset crash_recovery = OFF\r\nset iterm_rotation = OFF\r\nset iterm_relax = RP\r\nset iterm_relax_type = SETPOINT\r\nset iterm_relax_cutoff = 15\r\nset iterm_windup = 80\r\nset pidsum_limit = 500\r\nset pidsum_limit_yaw = 400\r\nset yaw_lowpass_hz = 100\r\nset throttle_boost = 5\r\nset throttle_boost_cutoff = 15\r\nset p_pitch = 47\r\nset i_pitch = 84\r\nset d_pitch = 34\r\nset f_pitch = 125\r\nset p_roll = 45\r\nset i_roll = 80\r\nset d_roll = 30\r\nset f_roll = 120\r\nset p_yaw = 45\r\nset i_yaw = 80\r\nset d_yaw = 0\r\nset f_yaw = 120\r\nset angle_p_gain = 50\r\nset angle_feedforward = 50\r\nset angle_feedforward_smoothing_ms = 80\r\nset angle_limit = 60\r\nset angle_earth_ref = 100\r\nset horizon_level_strength = 75\r\nset horizon_limit_sticks = 75\r\nset horizon_limit_degrees = 135\r\nset horizon_ignore_sticks = OFF\r\nset horizon_delay_ms = 500\r\nset abs_control_gain = 0\r\nset abs_control_limit = 90\r\nset abs_control_error_limit = 20\r\nset abs_control_cutoff = 11\r\nset use_integrated_yaw = OFF\r\nset integrated_yaw_relax = 200\r\nset d_max_roll = 40\r\nset d_max_pitch = 46\r\nset d_max_yaw = 0\r\nset d_max_gain = 37\r\nset d_max_advance = 20\r\nset motor_output_limit = 100\r\nset auto_profile_cell_count = 0\r\nset launch_control_mode = PITCHONLY\r\nset launch_trigger_allow_reset = ON\r\nset launch_trigger_throttle_percent = 20\r\nset launch_angle_limit = 0\r\nset launch_control_gain = 40\r\nset thrust_linear = 0\r\nset transient_throttle_limit = 0\r\nset feedforward_transition = 0\r\nset feedforward_averaging = 2_POINT\r\nset feedforward_smooth_factor = 65\r\nset feedforward_jitter_factor = 7\r\nset feedforward_boost = 15\r\nset feedforward_max_rate_limit = 90\r\nset feedforward_yaw_hold_gain = 15\r\nset feedforward_yaw_hold_time = 100\r\nset level_race_mode = OFF\r\nset simplified_pids_mode = RPY\r\nset simplified_master_multiplier = 100\r\nset simplified_i_gain = 100\r\nset simplified_d_gain = 100\r\nset simplified_pi_gain = 100\r\nset simplified_d_max_gain = 100\r\nset simplified_feedforward_gain = 100\r\nset simplified_pitch_d_gain = 100\r\nset simplified_pitch_pi_gain = 100\r\nset simplified_dterm_filter = ON\r\nset simplified_dterm_filter_multiplier = 100\r\nset tpa_mode = D\r\nset tpa_rate = 65\r\nset tpa_breakpoint = 1350\r\nset tpa_low_rate = 20\r\nset tpa_low_breakpoint = 1050\r\nset tpa_low_always = OFF\r\nset ez_landing_threshold = 25\r\nset ez_landing_limit = 15\r\nset ez_landing_speed = 50\r\nset landing_disarm_threshold = 0\r\n\r\nprofile 2\r\n\r\n# profile 2\r\nset profile_name = -\r\nset dterm_lpf1_dyn_min_hz = 75\r\nset dterm_lpf1_dyn_max_hz = 150\r\nset dterm_lpf1_dyn_expo = 5\r\nset dterm_lpf1_type = PT1\r\nset dterm_lpf1_static_hz = 75\r\nset dterm_lpf2_type = PT1\r\nset dterm_lpf2_static_hz = 150\r\nset dterm_notch_hz = 0\r\nset dterm_notch_cutoff = 0\r\nset vbat_sag_compensation = 0\r\nset pid_at_min_throttle = ON\r\nset anti_gravity_gain = 80\r\nset anti_gravity_cutoff_hz = 5\r\nset anti_gravity_p_gain = 100\r\nset acc_limit_yaw = 0\r\nset acc_limit = 0\r\nset crash_dthreshold = 50\r\nset crash_gthreshold = 400\r\nset crash_setpoint_threshold = 350\r\nset crash_time = 500\r\nset crash_delay = 0\r\nset crash_recovery_angle = 10\r\nset crash_recovery_rate = 100\r\nset crash_limit_yaw = 200\r\nset crash_recovery = OFF\r\nset iterm_rotation = OFF\r\nset iterm_relax = RP\r\nset iterm_relax_type = SETPOINT\r\nset iterm_relax_cutoff = 15\r\nset iterm_windup = 80\r\nset pidsum_limit = 500\r\nset pidsum_limit_yaw = 400\r\nset yaw_lowpass_hz = 100\r\nset throttle_boost = 5\r\nset throttle_boost_cutoff = 15\r\nset p_pitch = 47\r\nset i_pitch = 84\r\nset d_pitch = 34\r\nset f_pitch = 125\r\nset p_roll = 45\r\nset i_roll = 80\r\nset d_roll = 30\r\nset f_roll = 120\r\nset p_yaw = 45\r\nset i_yaw = 80\r\nset d_yaw = 0\r\nset f_yaw = 120\r\nset angle_p_gain = 50\r\nset angle_feedforward = 50\r\nset angle_feedforward_smoothing_ms = 80\r\nset angle_limit = 60\r\nset angle_earth_ref = 100\r\nset horizon_level_strength = 75\r\nset horizon_limit_sticks = 75\r\nset horizon_limit_degrees = 135\r\nset horizon_ignore_sticks = OFF\r\nset horizon_delay_ms = 500\r\nset abs_control_gain = 0\r\nset abs_control_limit = 90\r\nset abs_control_error_limit = 20\r\nset abs_control_cutoff = 11\r\nset use_integrated_yaw = OFF\r\nset integrated_yaw_relax = 200\r\nset d_max_roll = 40\r\nset d_max_pitch = 46\r\nset d_max_yaw = 0\r\nset d_max_gain = 37\r\nset d_max_advance = 20\r\nset motor_output_limit = 100\r\nset auto_profile_cell_count = 0\r\nset launch_control_mode = PITCHONLY\r\nset launch_trigger_allow_reset = ON\r\nset launch_trigger_throttle_percent = 20\r\nset launch_angle_limit = 0\r\nset launch_control_gain = 40\r\nset thrust_linear = 0\r\nset transient_throttle_limit = 0\r\nset feedforward_transition = 0\r\nset feedforward_averaging = 2_POINT\r\nset feedforward_smooth_factor = 65\r\nset feedforward_jitter_factor = 7\r\nset feedforward_boost = 15\r\nset feedforward_max_rate_limit = 90\r\nset feedforward_yaw_hold_gain = 15\r\nset feedforward_yaw_hold_time = 100\r\nset level_race_mode = OFF\r\nset simplified_pids_mode = RPY\r\nset simplified_master_multiplier = 100\r\nset simplified_i_gain = 100\r\nset simplified_d_gain = 100\r\nset simplified_pi_gain = 100\r\nset simplified_d_max_gain = 100\r\nset simplified_feedforward_gain = 100\r\nset simplified_pitch_d_gain = 100\r\nset simplified_pitch_pi_gain = 100\r\nset simplified_dterm_filter = ON\r\nset simplified_dterm_filter_multiplier = 100\r\nset tpa_mode = D\r\nset tpa_rate = 65\r\nset tpa_breakpoint = 1350\r\nset tpa_low_rate = 20\r\nset tpa_low_breakpoint = 1050\r\nset tpa_low_always = OFF\r\nset ez_landing_threshold = 25\r\nset ez_landing_limit = 15\r\nset ez_landing_speed = 50\r\nset landing_disarm_threshold = 0\r\n\r\nprofile 3\r\n\r\n# profile 3\r\nset profile_name = -\r\nset dterm_lpf1_dyn_min_hz = 75\r\nset dterm_lpf1_dyn_max_hz = 150\r\nset dterm_lpf1_dyn_expo = 5\r\nset dterm_lpf1_type = PT1\r\nset dterm_lpf1_static_hz = 75\r\nset dterm_lpf2_type = PT1\r\nset dterm_lpf2_static_hz = 150\r\nset dterm_notch_hz = 0\r\nset dterm_notch_cutoff = 0\r\nset vbat_sag_compensation = 0\r\nset pid_at_min_throttle = ON\r\nset anti_gravity_gain = 80\r\nset anti_gravity_cutoff_hz = 5\r\nset anti_gravity_p_gain = 100\r\nset acc_limit_yaw = 0\r\nset acc_limit = 0\r\nset crash_dthreshold = 50\r\nset crash_gthreshold = 400\r\nset crash_setpoint_threshold = 350\r\nset crash_time = 500\r\nset crash_delay = 0\r\nset crash_recovery_angle = 10\r\nset crash_recovery_rate = 100\r\nset crash_limit_yaw = 200\r\nset crash_recovery = OFF\r\nset iterm_rotation = OFF\r\nset iterm_relax = RP\r\nset iterm_relax_type = SETPOINT\r\nset iterm_relax_cutoff = 15\r\nset iterm_windup = 80\r\nset pidsum_limit = 500\r\nset pidsum_limit_yaw = 400\r\nset yaw_lowpass_hz = 100\r\nset throttle_boost = 5\r\nset throttle_boost_cutoff = 15\r\nset p_pitch = 47\r\nset i_pitch = 84\r\nset d_pitch = 34\r\nset f_pitch = 125\r\nset p_roll = 45\r\nset i_roll = 80\r\nset d_roll = 30\r\nset f_roll = 120\r\nset p_yaw = 45\r\nset i_yaw = 80\r\nset d_yaw = 0\r\nset f_yaw = 120\r\nset angle_p_gain = 50\r\nset angle_feedforward = 50\r\nset angle_feedforward_smoothing_ms = 80\r\nset angle_limit = 60\r\nset angle_earth_ref = 100\r\nset horizon_level_strength = 75\r\nset horizon_limit_sticks = 75\r\nset horizon_limit_degrees = 135\r\nset horizon_ignore_sticks = OFF\r\nset horizon_delay_ms = 500\r\nset abs_control_gain = 0\r\nset abs_control_limit = 90\r\nset abs_control_error_limit = 20\r\nset abs_control_cutoff = 11\r\nset use_integrated_yaw = OFF\r\nset integrated_yaw_relax = 200\r\nset d_max_roll = 40\r\nset d_max_pitch = 46\r\nset d_max_yaw = 0\r\nset d_max_gain = 37\r\nset d_max_advance = 20\r\nset motor_output_limit = 100\r\nset auto_profile_cell_count = 0\r\nset launch_control_mode = PITCHONLY\r\nset launch_trigger_allow_reset = ON\r\nset launch_trigger_throttle_percent = 20\r\nset launch_angle_limit = 0\r\nset launch_control_gain = 40\r\nset thrust_linear = 0\r\nset transient_throttle_limit = 0\r\nset feedforward_transition = 0\r\nset feedforward_averaging = 2_POINT\r\nset feedforward_smooth_factor = 65\r\nset feedforward_jitter_factor = 7\r\nset feedforward_boost = 15\r\nset feedforward_max_rate_limit = 90\r\nset feedforward_yaw_hold_gain = 15\r\nset feedforward_yaw_hold_time = 100\r\nset level_race_mode = OFF\r\nset simplified_pids_mode = RPY\r\nset simplified_master_multiplier = 100\r\nset simplified_i_gain = 100\r\nset simplified_d_gain = 100\r\nset simplified_pi_gain = 100\r\nset simplified_d_max_gain = 100\r\nset simplified_feedforward_gain = 100\r\nset simplified_pitch_d_gain = 100\r\nset simplified_pitch_pi_gain = 100\r\nset simplified_dterm_filter = ON\r\nset simplified_dterm_filter_multiplier = 100\r\nset tpa_mode = D\r\nset tpa_rate = 65\r\nset tpa_breakpoint = 1350\r\nset tpa_low_rate = 20\r\nset tpa_low_breakpoint = 1050\r\nset tpa_low_always = OFF\r\nset ez_landing_threshold = 25\r\nset ez_landing_limit = 15\r\nset ez_landing_speed = 50\r\nset landing_disarm_threshold = 0\r\n\r\n# restore original profile selection\r\nprofile 0\r\n\r\nrateprofile 0\r\n\r\n# rateprofile 0\r\nset rateprofile_name = -\r\nset thr_mid = 50\r\nset thr_expo = 0\r\nset thr_hover = 50\r\nset rates_type = ACTUAL\r\nset quickrates_rc_expo = OFF\r\nset roll_rc_rate = 7\r\nset pitch_rc_rate = 7\r\nset yaw_rc_rate = 7\r\nset roll_expo = 0\r\nset pitch_expo = 0\r\nset yaw_expo = 0\r\nset roll_srate = 67\r\nset pitch_srate = 67\r\nset yaw_srate = 67\r\nset throttle_limit_type = OFF\r\nset throttle_limit_percent = 100\r\nset roll_rate_limit = 1998\r\nset pitch_rate_limit = 1998\r\nset yaw_rate_limit = 1998\r\n\r\nrateprofile 1\r\n\r\n# rateprofile 1\r\nset rateprofile_name = -\r\nset thr_mid = 50\r\nset thr_expo = 0\r\nset thr_hover = 50\r\nset rates_type = ACTUAL\r\nset quickrates_rc_expo = OFF\r\nset roll_rc_rate = 7\r\nset pitch_rc_rate = 7\r\nset yaw_rc_rate = 7\r\nset roll_expo = 0\r\nset pitch_expo = 0\r\nset yaw_expo = 0\r\nset roll_srate = 67\r\nset pitch_srate = 67\r\nset yaw_srate = 67\r\nset throttle_limit_type = OFF\r\nset throttle_limit_percent = 100\r\nset roll_rate_limit = 1998\r\nset pitch_rate_limit = 1998\r\nset yaw_rate_limit = 1998\r\n\r\nrateprofile 2\r\n\r\n# rateprofile 2\r\nset rateprofile_name = -\r\nset thr_mid = 50\r\nset thr_expo = 0\r\nset thr_hover = 50\r\nset rates_type = ACTUAL\r\nset quickrates_rc_expo = OFF\r\nset roll_rc_rate = 7\r\nset pitch_rc_rate = 7\r\nset yaw_rc_rate = 7\r\nset roll_expo = 0\r\nset pitch_expo = 0\r\nset yaw_expo = 0\r\nset roll_srate = 67\r\nset pitch_srate = 67\r\nset yaw_srate = 67\r\nset throttle_limit_type = OFF\r\nset throttle_limit_percent = 100\r\nset roll_rate_limit = 1998\r\nset pitch_rate_limit = 1998\r\nset yaw_rate_limit = 1998\r\n\r\nrateprofile 3\r\n\r\n# rateprofile 3\r\nset rateprofile_name = -\r\nset thr_mid = 50\r\nset thr_expo = 0\r\nset thr_hover = 50\r\nset rates_type = ACTUAL\r\nset quickrates_rc_expo = OFF\r\nset roll_rc_rate = 7\r\nset pitch_rc_rate = 7\r\nset yaw_rc_rate = 7\r\nset roll_expo = 0\r\nset pitch_expo = 0\r\nset yaw_expo = 0\r\nset roll_srate = 67\r\nset pitch_srate = 67\r\nset yaw_srate = 67\r\nset throttle_limit_type = OFF\r\nset throttle_limit_percent = 100\r\nset roll_rate_limit = 1998\r\nset pitch_rate_limit = 1998\r\nset yaw_rate_limit = 1998\r\n\r\n# restore original rateprofile selection\r\nrateprofile 0\r\n\r\n# save configuration\r\nsave\r\n# ",
+ "features": "feature list\r\nEnabled:  AIRMODE ANTI_GRAVITY\r\nAvailable:  INFLIGHT_ACC_CAL MOTOR_STOP 3D\r\nUnavailable: RX_PPM RX_SERIAL SERVO_TILT SOFTSERIAL GPS OPTICALFLOW RANGEFINDER TELEMETRY RX_PARALLEL_PWM RSSI_ADC LED_STRIP DISPLAY OSD CHANNEL_FORWARDING TRANSPONDER RX_SPI ESC_SENSOR\r\n\r\n# ",
+ "help": "help\r\nadjrange - configure adjustment ranges\r\n\t<index> <unused> <range channel> <start> <end> <function> <select channel> [<center> <scale>]\r\naux - configure modes\r\n\t<index> <mode> <aux> <start> <end> <logic>\r\nbatch - start or end a batch of commands\r\n\tstart | end\r\nbl - reboot into bootloader\r\n\t[rom]\r\nboard_name - get / set the name of the board model\r\n\t[board name]\r\ndefaults - reset to defaults and reboot\r\n\t{nosave}\r\ndiff - list configuration changes from default\r\n\t[master|profile|rates|hardware|all] {defaults|bare}\r\ndump - dump configuration\r\n\t[master|profile|rates|hardware|all] {defaults|bare}\r\nexit - exit command line interface and reboot (default)\r\n\t[noreboot]\r\nfeature - configure features\r\n\tlist\r\n\t<->[name]\r\nget - get variable value\r\n\t[name]\r\nhelp - display command help\r\n\t[search string]\r\nmanufacturer_id - get / set the id of the board manufacturer\r\n\t[manufacturer id]\r\nmap - configure rc channel order\r\n\t[<map>]\r\nmcu_id - id of the microcontroller\r\nmixer - configure mixer\r\n\tlist\r\n\t<name>\r\nmmix - custom motor mixer\r\nmotor - get/set motor\r\n\t<index> [<value>]\r\nplay_sound\r\n\t[<index>]\r\nprofile - change profile\r\n\t[<index>]\r\nrateprofile - change rate profile\r\n\t[<index>]\r\nrc_smoothing_info - show rc_smoothing operational settings\r\nrxfail - show/set rx failsafe settings\r\nrxrange - configure rx channel ranges\r\nsave - save and reboot (default)\r\n\t[noreboot]\r\nserial - configure serial ports\r\nserialpassthrough - passthrough serial data from port 1 to VCP / port 2\r\n\t<id1> [<baud1>] [<mode1>] [none|reset] [<id2>] [<baud2>] [<mode2>]\r\nset - change setting\r\n\t[<name>=<value>]\r\nsignature - get / set the board type signature\r\n\t[signature]\r\nsimplified_tuning - applies or disables simplified tuning\r\n\tapply | disable\r\nstatus - show status\r\ntasks - show task stats\r\nversion - show version\r\n\r\n# ",
+ "cli_banner": "\r\nEntering CLI Mode, type 'exit' to reboot, or 'help'\r\n\r\n# "
+}

@@ -1,0 +1,52 @@
+# docker compose up --build    then open http://localhost:8000
+#
+# First start fetches the upstream sources and builds the index into the propwash-data
+# volume (a few minutes; a status page answers meanwhile). Configuration comes from .env
+# (copy .env.example) and/or the shell; see docs/deploy.md.
+
+services:
+  propwash:
+    build: .
+    image: propwash:local
+    # Loopback only: Docker-published ports bypass host firewalls. Loopback alone does not
+    # protect a server key, though: web pages open in a browser on this machine can reach
+    # localhost too. Whenever ANTHROPIC_API_KEY is set, set PROPWASH_ACCESS_TOKEN or
+    # PROPWASH_SERVER_KEY_PASSWORD as well.
+    # To serve other machines, put a TLS reverse proxy in front (docs/deploy.md).
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - propwash-data:/data
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Fixed: the image keeps its data in the volume and the port mapping above expects 8000.
+      PROPWASH_DATA: /data
+      PORT: "8000"
+      # Passed through from the shell (or .env) when set there; left unset otherwise.
+      # GITHUB_TOKEN is deliberately not passed through from the shell, where it is often a
+      # broad personal token; only first-start setup reads it (docs/deploy.md).
+      ANTHROPIC_API_KEY:
+      PROPWASH_KEY_MODE:
+      PROPWASH_MODEL:
+      PROPWASH_MODELS:
+      PROPWASH_EFFORT:
+      PROPWASH_WEB_SEARCH:
+      PROPWASH_ACCESS_TOKEN:
+      PROPWASH_SERVER_KEY_PASSWORD:
+      PROPWASH_RATE_LIMIT:
+      PROPWASH_UPLOAD_RATE_LIMIT:
+      PROPWASH_MAX_UPLOAD_MB:
+      PROPWASH_UPLOAD_QUOTA_MB:
+      PROPWASH_UPLOAD_TTL_HOURS:
+      PROPWASH_ENABLE_TRANSCRIPTS:
+      PROPWASH_TRUST_PROXY:
+    # The entrypoint drops root itself; this stops anything regaining it via setuid.
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    stop_grace_period: 20s
+
+volumes:
+  propwash-data:

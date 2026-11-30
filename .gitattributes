@@ -1,0 +1,4 @@
+# Scripts that run inside Linux containers must keep LF endings even in a Windows
+# checkout (core.autocrlf=true), or the container entrypoint fails with "/bin/sh^M".
+*.sh text eol=lf
+Dockerfile text eol=lf

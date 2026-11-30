@@ -1,0 +1,136 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * 1" # Mondays: prove a from-scratch index build still works
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  UV_VERSION: "0.12.13"
+  PYTHON_VERSION: "3.12"
+
+# Actions are pinned to commit SHAs (a tag can be moved); Dependabot proposes updates
+# (.github/dependabot.yml).
+
+jobs:
+  test:
+    # Lint and the tests that run without the index (web tests use fakes; the analyzer
+    # tests that need the index skip themselves).
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Ruff (errors only)
+        # Syntax errors, undefined names, invalid comparisons, misplaced return/yield/break.
+        # Style is left to contributors: pyproject.toml carries no ruff config.
+        run: uv run --no-sync ruff check --select E9,F63,F7,F82 --output-format github .
+      - name: Python tests
+        run: uv run --no-sync pytest -q
+      - name: CLI smoke test
+        run: |
+          uv run --no-sync propwash --help
+          for cmd in fetch build setup serve mcp status; do uv run --no-sync propwash "$cmd" --help >/dev/null; done
+          if uv run --no-sync propwash status; then echo "status should fail without an index"; exit 1; fi
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        if: hashFiles('tests/js/**/*.test.*') != ''
+        with:
+          node-version: "24"
+      - name: JS tests
+        # Test files are *.test.*; other modules there (stub_server.mjs) are dev tools that
+        # never exit. Node expands the quoted glob itself.
+        if: hashFiles('tests/js/**/*.test.*') != ''
+        run: node --test "tests/js/**/*.test.{js,mjs,cjs}"
+
+  docker:
+    # Build the image and check how it starts. No setup here: the first-start fetch is
+    # what the weekly index job covers.
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker build -t propwash:ci .
+      - name: Start the web app (no index)
+        run: |
+          docker run -d --name propwash -p 8000:8000 propwash:ci propwash serve --host 0.0.0.0 --port 8000
+          for _ in $(seq 60); do
+            if curl -fsS http://127.0.0.1:8000/api/health; then echo; break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/api/health | python3 -c 'import json, sys; h = json.load(sys.stdin); assert h["ok"] and not h["index_ready"], h'
+      - name: Server runs as the unprivileged user, with no_new_privs
+        run: |
+          docker top propwash -eo uid,args | tee /dev/stderr \
+            | awk '/python[0-9.]* [^ ]*propwash serve/ { seen = 1; if ($1 != 1000) bad = 1 } END { exit !(seen && !bad) }'
+          # "[ ]" keeps this shell from matching its own command line.
+          docker exec propwash sh -c 'seen=0; for p in /proc/[0-9]*; do
+              if tr "\0" " " < "$p/cmdline" 2>/dev/null | grep -q "propwash[ ]serve"; then
+                seen=1; grep "^NoNewPrivs:" "$p/status"; grep -q "^NoNewPrivs:[[:space:]]*1" "$p/status" || exit 1
+              fi
+            done; test "$seen" = 1'
+      - name: Pinned blackbox_decode is linked into the volume, and no compiler ships
+        run: |
+          docker exec propwash sh -c 'test "$(readlink /data/bin/blackbox_decode)" = /usr/local/bin/blackbox_decode'
+          docker exec propwash sh -c 'blackbox_decode --help 2>&1 | grep -q "Blackbox flight log decoder"'
+          docker exec propwash sh -c 'test "$(stat -c %U /usr/local/bin/blackbox_decode)" = root'
+          if docker exec propwash sh -c 'command -v cc || command -v gcc || command -v make'; then
+            echo "the runtime image should not contain a compiler"; exit 1
+          fi
+      - name: Entrypoint repairs root-owned files deep in the volume
+        # What `docker compose exec` (root by default) can leave behind.
+        run: |
+          docker volume create propwash-ci-own
+          docker run --rm -u 0 --entrypoint sh -v propwash-ci-own:/data propwash:ci \
+            -c 'mkdir -p /data/uploads/x && touch /data/uploads/x/f /data/propwash.db && chown -R root:root /data/uploads /data/propwash.db'
+          docker run --rm -v propwash-ci-own:/data propwash:ci \
+            sh -c 'test "$(stat -c %U /data/uploads/x/f)" = propwash && test -w /data/propwash.db && touch /data/uploads/x/g'
+      - name: Container log
+        if: always()
+        run: docker logs propwash || true
+
+  index:
+    # The full first-run path on Linux: fetch every source, build the index and
+    # blackbox_decode, then run the whole test suite against it.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - run: uv sync --frozen
+      - id: month
+        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - name: Cache fetched sources
+        # Keyed on fetch.py (the pinned versions and repo list) and the month, so
+        # sources that track a branch are re-fetched now and then.
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: data/sources
+          key: sources-${{ hashFiles('src/propwash/fetch.py') }}-${{ steps.month.outputs.month }}
+      - run: sh scripts/build-blackbox-decode.sh
+      - run: uv run --no-sync propwash setup
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # release notes via the GitHub API, at the authenticated rate limit
+      - run: uv run --no-sync propwash status
+      - run: uv run --no-sync pytest -q

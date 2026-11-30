@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1012">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="propwash: an FPV and drone expert grounded in firmware source, docs and your own logs.">
+<title>propwash</title>
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/app.css">
+<script type="module" src="static/app.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-horizon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.3 13.4 20.7 10.6"/><path d="M7.5 12.2h3l1.5 1.6 1.5-1.6h3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20.5 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="8.5" y="3" width="7" height="4" rx="1"/><path d="M15.5 5H18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2.5M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 2.5v14.5M12 13.5 8 10.6V8M12 11.5l4-2.8V7"/><circle cx="12" cy="19.2" r="2.3"/><circle cx="8" cy="6.6" r="1.4"/><rect x="14.6" y="4.2" width="2.8" height="2.8"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11.5l6-6 6 6"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M10 11v6M14 11v6M6.5 7l.9 11.3A2 2 0 0 0 9.4 20h5.2a2 2 0 0 0 2-1.7L17.5 7M9.5 7V4.5h5V7"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4.5 19.5h3.8L18.6 9.2l-3.8-3.8L4.5 15.7zM13.3 6.9l3.8 3.8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5.5 15H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 4h8.5A1.5 1.5 0 0 1 15 5.5V6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8.5zM13.5 3.5v5h5"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M4.5 5.5h15v10h-9l-4.5 3.5v-3.5h-1.5z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5M12 17v.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 8v.01"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.2-5.5 4 11L15.5 9l1.6 3H21"/></symbol>
+</svg>
+
+<a class="skip-link" href="#composer-input">Skip to the message box</a>
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Conversations">
+    <div class="sidebar-head">
+      <div class="brand">
+        <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="#i-horizon"/></svg>
+        <span class="brand-name">propwash</span>
+      </div>
+      <button type="button" class="icon-btn only-mobile" id="close-drawer" aria-label="Close conversation list">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <button type="button" class="btn new-chat" id="new-chat">
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>New chat
+    </button>
+    <nav class="conv-nav" aria-labelledby="conv-heading">
+      <h2 class="label" id="conv-heading">Conversations</h2>
+      <ul class="conv-list" id="conv-list"></ul>
+      <p class="conv-empty" id="conv-empty">Nothing saved yet. Conversations stay in this browser.</p>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="readout" id="readout" aria-label="Server status"></div>
+      <button type="button" class="btn ghost settings-btn" id="open-settings">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sliders"/></svg>Settings
+      </button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main class="main" id="main">
+    <header class="topbar">
+      <button type="button" class="icon-btn only-mobile" id="open-drawer" aria-label="Show conversations" aria-controls="sidebar" aria-expanded="false">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>
+      </button>
+      <h1 class="conv-heading" id="conv-title">New chat</h1>
+      <button type="button" class="btn ghost small" id="export-md" title="Download this conversation as Markdown">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-export"/></svg><span class="hide-narrow">Export</span>
+      </button>
+    </header>
+
+    <div class="banners" id="banners"></div>
+
+    <section class="thread" id="thread" aria-label="Conversation">
+      <div class="thread-inner">
+        <div class="empty" id="empty-state">
+          <svg class="empty-mark" aria-hidden="true" focusable="false"><use href="#i-horizon"/></svg>
+          <h2 class="empty-title">Ground truth for your quad</h2>
+          <p class="empty-lede">Every Betaflight, iNav and ArduPilot setting per firmware version, the docs,
+            board definitions and the firmware source, plus analyzers for your diff and flight logs.</p>
+          <button type="button" class="doctor-drop" id="doctor-drop">
+            <svg class="icon doctor-drop-icon" aria-hidden="true" focusable="false"><use href="#i-pulse"/></svg>
+            <span class="doctor-drop-text">
+              <span class="doctor-drop-title">Drop a blackbox log to find out what's wrong</span>
+              <span class="doctor-drop-sub">.bbl, .bfl or .txt from Betaflight. You get a verdict, the problems ranked,
+                and the fixes as CLI for your firmware. No API key needed.</span>
+            </span>
+          </button>
+          <ul class="examples" aria-label="Example questions">
+            <li><button type="button" class="example" data-action="paste" data-prompt="Here's my diff all. Is anything wrong, risky or out of date for this firmware?">
+              <span class="label">CLI diff</span><span class="example-text">Here's my diff all. Is anything wrong, risky or out of date?</span></button></li>
+            <li><button type="button" class="example" data-action="attach" data-prompt="Analyze this blackbox log. Is the noise mechanical or a filtering problem, and what should I change?">
+              <span class="label">Blackbox log</span><span class="example-text">Is this noise mechanical or a filtering problem? What should I change?</span></button></li>
+            <li><button type="button" class="example" data-prompt="What changed in the RPM filter and dynamic notch between Betaflight 4.5 and 2025.12?">
+              <span class="label">Release changes</span><span class="example-text">What changed in the RPM filter and dynamic notch between Betaflight 4.5 and 2025.12?</span></button></li>
+            <li><button type="button" class="example" data-prompt="Which gyro and UARTs does the SpeedyBee F405 V4 have, and which UART should my GPS go on?">
+              <span class="label">Board lookup</span><span class="example-text">Which gyro and UARTs does the SpeedyBee F405 V4 have, and where should the GPS go?</span></button></li>
+            <li><button type="button" class="example" data-action="attach" data-prompt="My ArduPilot copter log shows high vibration. What's causing it and how bad is it?">
+              <span class="label">ArduPilot vibration</span><span class="example-text">My copter log shows high vibration. What's causing it, and how bad is it?</span></button></li>
+            <li><button type="button" class="example" data-prompt="What does dyn_idle_min_rpm do, and what should it be on a 5-inch freestyle quad?">
+              <span class="label">Setting</span><span class="example-text">What does dyn_idle_min_rpm do, and what should it be on a 5-inch?</span></button></li>
+          </ul>
+          <p class="empty-note">No API key? Blackbox logs are diagnosed as soon as they're dropped; for an
+            ArduPilot log or CLI diff, attach it and press <strong>Analyze</strong>.</p>
+        </div>
+        <div class="turns" id="turns"></div>
+      </div>
+      <button type="button" class="jump" id="jump-latest" hidden>Jump to latest</button>
+    </section>
+
+    <form class="composer" id="composer" aria-label="Message">
+      <div class="attachments" id="attachments" role="list" aria-label="Attachments" hidden></div>
+      <label class="visually-hidden" for="composer-input">Message</label>
+      <textarea id="composer-input" rows="1" placeholder="Ask about settings, tuning, boards or your logs" autocomplete="off" spellcheck="true"></textarea>
+      <div class="composer-bar">
+        <div class="composer-tools">
+          <button type="button" class="tool-btn" id="attach-btn" title="Attach a blackbox log (.bbl .bfl .txt), ArduPilot log (.bin .log) or CLI diff (.txt)">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clip"/></svg><span class="tool-label">Attach</span>
+          </button>
+          <input type="file" id="file-input" class="visually-hidden" tabindex="-1" aria-hidden="true" multiple
+                 accept=".bbl,.bfl,.txt,.bin,.log,.BBL,.BFL,.TXT,.BIN,.LOG">
+          <button type="button" class="tool-btn" id="paste-btn" title="Paste the output of diff all or dump">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paste"/></svg><span class="tool-label">Paste CLI</span>
+          </button>
+          <button type="button" class="tool-btn" id="usb-btn" title="Read version and diff all from a flight controller on USB (read-only)">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-usb"/></svg><span class="tool-label">Read my quad (USB)</span>
+          </button>
+        </div>
+        <div class="composer-context">
+          <label class="select"><span class="label">Firmware</span>
+            <select id="fw-select"><option value="">Auto</option></select></label>
+          <label class="select"><span class="label">Version</span>
+            <select id="ver-select" disabled><option value="">Any</option></select></label>
+          <label class="select"><span class="label">Model</span>
+            <select id="model-select"><option value="claude-opus-5">Opus 5</option></select></label>
+          <button type="submit" class="send-btn" id="send-btn" aria-label="Send" title="Send (Enter)">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-send"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="composer-hint" id="composer-hint" hidden></div>
+    </form>
+    <div class="visually-hidden" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+</div>
+
+<dialog class="dialog" id="settings-dialog" aria-labelledby="settings-title">
+  <form class="dialog-body" id="settings-form" novalidate>
+    <header class="dialog-head">
+      <h2 id="settings-title">Settings</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close settings">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>
+      </button>
+    </header>
+    <p class="dialog-reason" id="settings-reason" role="alert" hidden></p>
+
+    <section class="dialog-section" id="key-section" hidden>
+      <h3 class="label"><label for="api-key" id="key-label">Anthropic API key</label></h3>
+      <p class="dim" id="key-mode-text"></p>
+      <div class="field-row">
+        <input type="password" id="api-key" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." aria-describedby="key-warning">
+        <button type="button" class="btn small ghost" id="toggle-key" aria-pressed="false">Show</button>
+      </div>
+      <p class="warning" id="key-warning">The key is stored in plain text in this browser's localStorage and sent to this
+        propwash server with each chat request, which passes it to Anthropic without saving or logging it. Anyone who
+        can use this browser profile can read it. Use a key with a spending limit, and remove it on shared computers.</p>
+      <button type="button" class="btn small ghost danger-text" id="clear-key">Remove saved key</button>
+    </section>
+
+    <section class="dialog-section" id="password-section" hidden>
+      <h3 class="label"><label for="host-password" id="password-label">Host's password</label></h3>
+      <p class="dim" id="password-mode-text"></p>
+      <div class="field-row">
+        <input type="password" id="host-password" autocomplete="off" spellcheck="false" aria-describedby="password-mode-text password-warning">
+        <button type="button" class="btn small ghost" id="toggle-password" aria-pressed="false">Show</button>
+      </div>
+      <p class="field-error" id="password-error" role="alert" hidden></p>
+      <p class="warning" id="password-warning">The password is stored in plain text in this browser's localStorage and sent
+        only to this propwash server, with the chat requests that use the host's key. Anyone who can use this browser
+        profile can read it, so remove it on shared computers.</p>
+      <button type="button" class="btn small ghost danger-text" id="clear-password">Remove saved password</button>
+    </section>
+
+    <section class="dialog-section" id="token-section" hidden>
+      <h3 class="label"><label for="access-token">Access token</label></h3>
+      <p class="dim">This propwash server is private. Enter the access token its operator gave you. It is stored in this
+        browser's localStorage.</p>
+      <input type="password" id="access-token" autocomplete="off" spellcheck="false">
+    </section>
+
+    <section class="dialog-section">
+      <h3 class="label">Conversations</h3>
+      <p class="dim" id="storage-usage"></p>
+      <button type="button" class="btn small ghost danger-text" id="clear-convs">Delete all conversations</button>
+    </section>
+
+    <section class="dialog-section">
+      <h3 class="label">Server</h3>
+      <dl class="server-info" id="server-info"></dl>
+    </section>
+
+    <footer class="dialog-foot">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Save</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="paste-dialog" aria-labelledby="paste-title">
+  <form class="dialog-body" id="paste-form" novalidate>
+    <header class="dialog-head">
+      <h2 id="paste-title">Paste CLI output</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>
+      </button>
+    </header>
+    <p class="dim">In Betaflight or iNav Configurator, open the CLI tab, type <code>diff all</code>, press Enter and copy
+      everything it prints, including the <code># version</code> lines at the top.</p>
+    <label class="visually-hidden" for="paste-text">CLI output</label>
+    <textarea id="paste-text" class="paste-text" rows="14" spellcheck="false" autocomplete="off"
+              placeholder="# version&#10;# Betaflight / STM32F7X2 (S7X2) 4.5.1 ...&#10;&#10;# master&#10;set ..."></textarea>
+    <div class="paste-meta"><span class="dim" id="paste-count">0 KB of 200 KB</span>
+      <span class="field-error" id="paste-error" role="alert" hidden></span></div>
+    <footer class="dialog-foot">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="submit" class="btn primary">Attach</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="usb-dialog" aria-labelledby="usb-title">
+  <div class="dialog-body">
+    <header class="dialog-head">
+      <h2 id="usb-title">Read my quad over USB</h2>
+      <button type="button" class="icon-btn" id="usb-close" aria-label="Close">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"/></svg>
+      </button>
+    </header>
+
+    <div class="usb-panel" id="usb-unsupported" hidden>
+      <p class="warning" id="usb-unsupported-text"></p>
+    </div>
+
+    <div class="usb-panel" id="usb-intro">
+      <div class="props-off" role="note">
+        <span class="label">Props off</span>
+        <p>Take the propellers off before you connect. USB power alone is enough to read the configuration; if a
+          battery is plugged in as well, a fault or a mistaken motor test can spin the motors.</p>
+      </div>
+      <ul class="usb-facts">
+        <li>Close Betaflight or iNav Configurator first. Only one app can use the port.</li>
+        <li>propwash enters the CLI and runs only read commands: <code>version</code> and <code>diff all</code>.</li>
+        <li>It then sends <code>exit</code>, which reboots the flight controller without saving anything, and gives up
+          access to the port: the next read asks for it again.</li>
+        <li>Betaflight and iNav only. ArduPilot has no CLI to read here.</li>
+      </ul>
+      <label class="check"><input type="checkbox" id="usb-show-all"> Show all serial devices (if your flight controller isn't listed)</label>
+    </div>
+
+    <div class="usb-panel" id="usb-progress" hidden>
+      <ol class="usb-steps" id="usb-steps" aria-live="polite"></ol>
+    </div>
+    <p class="field-error" id="usb-error" role="alert" hidden></p>
+
+    <footer class="dialog-foot">
+      <button type="button" class="btn ghost" id="usb-paste-instead" hidden>Paste CLI instead</button>
+      <button type="button" class="btn ghost" id="usb-cancel">Cancel</button>
+      <button type="button" class="btn primary" id="usb-connect">Props are off, connect</button>
+    </footer>
+  </div>
+</dialog>
+
+<dialog class="dialog dialog-small" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <div class="dialog-body">
+    <header class="dialog-head"><h2 id="confirm-title">Are you sure?</h2></header>
+    <p id="confirm-text"></p>
+    <footer class="dialog-foot">
+      <button type="button" class="btn ghost" data-close>Cancel</button>
+      <button type="button" class="btn danger" id="confirm-ok">Delete</button>
+    </footer>
+  </div>
+</dialog>
+</body>
+</html>

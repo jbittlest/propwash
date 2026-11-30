@@ -1,0 +1,48 @@
+# Render Blueprint: one Docker web service with a persistent disk for the sources, the
+# index and uploads. The first deploy builds the index on the disk (a few minutes; a
+# status page answers meanwhile); later deploys reuse it. See docs/deploy.md.
+#
+# Defaults to bring-your-own-key behind an access token: visitors paste their own
+# Anthropic key in the app's settings, and only people you give the token to can use the
+# API. To pay with your own key instead, set ANTHROPIC_API_KEY and PROPWASH_KEY_MODE=server.
+
+services:
+  - type: web
+    name: propwash
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # Disks need a paid instance. 2 GB of RAM leaves room for large blackbox logs.
+    plan: 1c-2g
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    disk:
+      name: propwash-data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: PROPWASH_KEY_MODE
+        value: byok
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      # Optional, for sharing your key with friends: with PROPWASH_KEY_MODE=both and
+      # ANTHROPIC_API_KEY, only people you give this password to (12+ characters) chat on
+      # your key; everyone else brings their own. Ignored in byok. See docs/deploy.md.
+      - key: PROPWASH_SERVER_KEY_PASSWORD
+        sync: false
+      # Every /api/* call needs this token except /api/health and plot images (their URLs
+      # carry the upload's 128-bit random file_id); the UI asks for it once.
+      # Render generates it when the Blueprint is created: copy it from the service's
+      # Environment page and share it with your users. Keep it even in BYOK mode unless
+      # the instance is meant to be public: uploads and log analysis need no model key, so
+      # without a token anyone can spend this one CPU, up to the per-client limits.
+      - key: PROPWASH_ACCESS_TOKEN
+        generateValue: true
+      - key: PROPWASH_DATA
+        value: /data
+      # How many X-Forwarded-For entries Render's proxies append. Observed on Render:
+      # "<client>, <Cloudflare edge>, <Render proxy>", appended to whatever the client sent,
+      # so the client is the third entry from the right. 1 would give every visitor the
+      # Render proxy's address and one shared rate-limit bucket. See docs/deploy.md.
+      - key: PROPWASH_TRUST_PROXY
+        value: "3"

@@ -1,0 +1,55 @@
+[project]
+name = "propwash"
+version = "0.1.0"
+description = "FPV/drone expert web app and MCP server grounded in Betaflight, iNav and ArduPilot source, docs and flight logs"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+# Everything propwash imports directly is listed, including what the others would pull in
+# anyway (httpx2, pydantic, python-dotenv, starlette): an upstream dropping one mustn't
+# break us.
+dependencies = [
+    "anthropic>=1.5.0",
+    "fastapi>=0.141.1",
+    "httpx>=0.28.1",
+    "httpx2>=2.12.0",
+    "matplotlib>=3.11.2",
+    "mcp[cli]>=2.2.0",
+    "numpy>=2.5.3",
+    "pydantic>=2.13.5",
+    "pymavlink>=2.4.49",
+    "pyserial>=3.5",
+    "python-dotenv>=1.2.3",
+    "python-multipart>=0.0.32",
+    "pyyaml>=6.0.3",
+    "rapidfuzz>=3.14.6",
+    "scipy>=1.18.1",
+    "starlette>=1.6.0",
+    "uvicorn[standard]>=0.52.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/jbittlest/propwash"
+Repository = "https://github.com/jbittlest/propwash"
+Issues = "https://github.com/jbittlest/propwash/issues"
+
+[project.scripts]
+propwash = "propwash.cli:main"
+propwash-mcp = "propwash.server:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# A private local tool that may sit in a maintainer's checkout (see .gitignore): never
+# packaged, even when built from such a checkout. uv_build applies this to wheels too.
+source-exclude = ["src/propwash/youtube.py"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "ruff>=0.16.7",
+]
