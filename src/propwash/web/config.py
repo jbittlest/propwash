@@ -31,7 +31,7 @@ _PASSWORD_RE = re.compile(r"[ -~]+")  # fullmatch
 # The per-address limit on wrong passwords doesn't stop someone with many addresses, and
 # the cap on all of them together (web/app.py) still allows thousands of guesses a day, so
 # a short password is refused rather than trusted with the key.
-MIN_PASSWORD_CHARS = 12
+MIN_PASSWORD_CHARS = 8
 _UNITS = {"s": 1, "sec": 1, "second": 1, "m": 60, "min": 60, "minute": 60,
           "h": 3600, "hr": 3600, "hour": 3600, "d": 86400, "day": 86400}
 _TRUE, _FALSE = {"1", "true", "yes", "on"}, {"0", "false", "no", "off", ""}

@@ -15,7 +15,7 @@
       "documentationUrl": "https://console.anthropic.com/"
     },
     "PROPWASH_SERVER_KEY_PASSWORD": {
-      "description": "Optional, for sharing your key: 12+ characters. With ANTHROPIC_API_KEY set, only people you give this password to can chat on your key (they enter it once in the app's Settings); blackbox and diff analysis work for anyone without it."
+      "description": "Optional, for sharing your key: 8+ characters. With ANTHROPIC_API_KEY set, only people you give this password to can chat on your key (they enter it once in the app's Settings); blackbox and diff analysis work for anyone without it."
     },
     "PROPWASH_ACCESS_TOKEN": {
       "description": "Recommended if you set ANTHROPIC_API_KEY: any long random string. The app then asks for it once, so other web pages can't spend your key through the forwarded port (VS Code desktop forwards it to localhost on your machine)."

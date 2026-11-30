@@ -26,7 +26,7 @@ services:
       - key: ANTHROPIC_API_KEY
         sync: false
       # Optional, for sharing your key with friends: with PROPWASH_KEY_MODE=both and
-      # ANTHROPIC_API_KEY, only people you give this password to (12+ characters) chat on
+      # ANTHROPIC_API_KEY, only people you give this password to (8+ characters) chat on
       # your key; everyone else brings their own. Ignored in byok. See docs/deploy.md.
       - key: PROPWASH_SERVER_KEY_PASSWORD
         sync: false

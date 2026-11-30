@@ -155,13 +155,13 @@ def test_server_key_password_must_be_sendable_and_is_not_echoed(bad, mode):
 
 
 @pytest.mark.parametrize("mode", ["server", "both"])
-def test_server_key_password_needs_twelve_characters(mode):
+def test_server_key_password_needs_eight_characters(mode):
     key = {"ANTHROPIC_API_KEY": "sk-ant-x", "PROPWASH_KEY_MODE": mode}
-    for short in ("Zq9", "hunter2", "  elevenchars  "):  # counted after trimming: 11
-        with pytest.raises(ConfigError, match="PROPWASH_SERVER_KEY_PASSWORD must be at least 12 characters") as e:
+    for short in ("Zq9", "hunter2", "  seven7  "):  # counted after trimming: 7
+        with pytest.raises(ConfigError, match="PROPWASH_SERVER_KEY_PASSWORD must be at least 8 characters") as e:
             Settings.from_env({**key, "PROPWASH_SERVER_KEY_PASSWORD": short})
-        assert short.strip() not in str(e.value) and re.findall(r"\d+", str(e.value)) == ["12"]  # not even its length
-    assert Settings.from_env({**key, "PROPWASH_SERVER_KEY_PASSWORD": "twelve chars"}).server_key_password_required
+        assert short.strip() not in str(e.value) and re.findall(r"\d+", str(e.value)) == ["8"]  # not even its length
+    assert Settings.from_env({**key, "PROPWASH_SERVER_KEY_PASSWORD": "fpvquad1"}).server_key_password_required
 
 
 @pytest.mark.parametrize("ignored", ["pässwort", "short", "key 🔑", "tab\there"])

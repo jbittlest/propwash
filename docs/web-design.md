@@ -34,7 +34,7 @@ browser (static/)  ──SSE──>  FastAPI (web/app.py)  ──>  agent loop (
 
 An empty value means the default. A bad value (unknown key mode, a model outside the
 allowlist, `server`/`both` without a key, an unparsable limit, a password a browser can't
-send or shorter than 12 characters) stops startup with the variable's name in the message
+send or shorter than 8 characters) stops startup with the variable's name in the message
 rather than falling back to a default that changes who pays. Messages and logs name secret
 variables, never their values.
 
@@ -47,7 +47,7 @@ variables, never their values.
 | `PROPWASH_EFFORT` | `high` | `output_config.effort`: `low`, `medium`, `high`, `xhigh` or `max`. |
 | `PROPWASH_WEB_SEARCH` | `1` | Enable Anthropic server-side `web_search_20260209` + `web_fetch_20260209`. |
 | `PROPWASH_ACCESS_TOKEN` | unset | If set, every `/api/*` call except `/api/health` and `GET /api/files/{file_id}/plots/{name}` must send `Authorization: Bearer <token>` (UI prompts once, stores in localStorage). Plots are exempt because an `<img>` can't send the header; their URLs carry the upload's 128-bit random `file_id`. `/` and `/static/*` never need it (the page must load to ask for it). |
-| `PROPWASH_SERVER_KEY_PASSWORD` | unset | If set, a chat on the server's key (mode `server`, or `both` without a user key) must send it in `X-Propwash-Password`; the UI asks for it in Settings and stores it in localStorage. Wrong ones are limited to 10 per client address and 200 from everyone together per hour. At least 12 characters, printable ASCII only (browsers can't send other characters in a header); surrounding spaces are trimmed. Ignored in `byok`, with a startup warning, and not checked there. Independent of `PROPWASH_ACCESS_TOKEN`: the token gates the whole API, the password only the server key, and both can be set. |
+| `PROPWASH_SERVER_KEY_PASSWORD` | unset | If set, a chat on the server's key (mode `server`, or `both` without a user key) must send it in `X-Propwash-Password`; the UI asks for it in Settings and stores it in localStorage. Wrong ones are limited to 10 per client address and 200 from everyone together per hour. At least 8 characters, printable ASCII only (browsers can't send other characters in a header); surrounding spaces are trimmed. Ignored in `byok`, with a startup warning, and not checked there. Independent of `PROPWASH_ACCESS_TOKEN`: the token gates the whole API, the password only the server key, and both can be set. |
 | `PROPWASH_RATE_LIMIT` | `20/hour` | Per-client limit on `/api/chat` messages when the server key pays, password holders included (not applied to BYOK requests). `N/unit` or `N/Mh` (`5/min`, `100/day`, `30/2h`); `off` or `0` disables. Every per-client limit counts an IPv4 address, or an IPv6 /64 (one host usually has a whole /64), as one client. |
 | `PROPWASH_UPLOAD_RATE_LIMIT` | `60/hour` | Per-client-IP limit on uploads, `/api/analyze` and chats carrying inline CLI text, in every key mode (they cost disk and CPU whoever pays for the model). Same syntax. |
 | `PROPWASH_MAX_UPLOAD_MB` | `64` | Upload size cap (1 to 10240). |

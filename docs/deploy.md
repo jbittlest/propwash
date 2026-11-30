@@ -118,7 +118,7 @@ any chat on your key). Everyone else sees "Add your own Anthropic API key, or en
 host's password" and can use their own key, which the rate limit doesn't apply to. Uploads
 and log analysis need neither.
 
-- **Use a passphrase, not a word.** At least 12 characters, or the app refuses to start;
+- **Use a passphrase, not a word.** At least 8 characters, or the app refuses to start;
   a few unrelated words are easy to share and hard to guess. Each client address gets 10
   wrong passwords an hour (an IPv6 /64 counts as one address); after that every password
   it sends is refused (`429`) until the hour is up, the right one included. Across all
@@ -395,7 +395,7 @@ index as in the Docker section (`propwash setup` as the `propwash` user with the
 - **The app exits at startup naming a variable.** Invalid configuration fails fast rather
   than falling back to a default that changes who pays, e.g.
   `PROPWASH_KEY_MODE=server` without `ANTHROPIC_API_KEY`, or a
-  `PROPWASH_SERVER_KEY_PASSWORD` with accents or emoji or under 12 characters. Fix the
+  `PROPWASH_SERVER_KEY_PASSWORD` with accents or emoji or under 8 characters. Fix the
   variable.
 - **Friends get "Too many wrong passwords".** Ten wrong passwords from one address lock
   it out of your key for an hour; own keys still work. Restarting the app clears the

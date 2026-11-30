@@ -34,7 +34,7 @@ Only the latest `main` is supported. If you run a deployment, update to it.
   everyone together in an hour every password is refused unchecked until the window
   passes. Someone with many addresses can therefore lock friends off the key for up to
   an hour, but gets no more than 200 guesses an hour; own keys keep working. The app
-  refuses to start with a password under 12 characters or outside printable ASCII. The
+  refuses to start with a password under 8 characters or outside printable ASCII. The
   password only decides whose key pays: it doesn't close the app to anyone (the access
   token does).
 - **Access token** (`PROPWASH_ACCESS_TOKEN`): when set, every `/api/*` call needs
