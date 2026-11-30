@@ -17,6 +17,15 @@ if [ ! -x .venv/bin/propwash ]; then
     exit 0
 fi
 
-# setsid + nohup: the server must outlive this lifecycle command's shell.
-nohup setsid .venv/bin/propwash serve --host 127.0.0.1 --port "${PORT}" >"${LOG}" 2>&1 </dev/null &
-echo "propwash starting on port ${PORT} (log: ${LOG})"
+# The server must outlive this lifecycle command: Codespaces tears down the command's session
+# as soon as it returns, which kills a plain `cmd &` before it has even opened its log. setsid -f
+# moves it into a session of its own before this script goes on; then wait until it answers.
+nohup setsid -f .venv/bin/propwash serve --host 127.0.0.1 --port "${PORT}" >"${LOG}" 2>&1 </dev/null
+for _ in $(seq 1 60); do
+    if curl -fsS -o /dev/null --max-time 2 "http://127.0.0.1:${PORT}/api/health"; then
+        echo "propwash is up on port ${PORT} (log: ${LOG})"
+        exit 0
+    fi
+    sleep 1
+done
+echo "propwash did not answer on port ${PORT} within a minute: see ${LOG}" >&2
