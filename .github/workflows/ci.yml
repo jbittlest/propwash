@@ -80,9 +80,10 @@ jobs:
           # Docker 28+ needs a pid column in `docker top` output.
           docker top propwash -eo pid,uid,args | tee /dev/stderr \
             | awk '/python[0-9.]* [^ ]*propwash serve/ { seen = 1; if ($2 != 1000) bad = 1 } END { exit !(seen && !bad) }'
-          # "[ ]" keeps this shell from matching its own command line.
+          # "[ ]" keeps this shell from matching its own command line; "bin/" skips tini, whose
+          # arguments ("propwash-entrypoint propwash serve ...") also contain the words.
           docker exec propwash sh -c 'seen=0; for p in /proc/[0-9]*; do
-              if tr "\0" " " < "$p/cmdline" 2>/dev/null | grep -q "propwash[ ]serve"; then
+              if tr "\0" " " < "$p/cmdline" 2>/dev/null | grep -q "bin/propwash[ ]serve"; then
                 seen=1; grep "^NoNewPrivs:" "$p/status"; grep -q "^NoNewPrivs:[[:space:]]*1" "$p/status" || exit 1
               fi
             done; test "$seen" = 1'
