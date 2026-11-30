@@ -219,7 +219,7 @@ function applyConfig() {
   const pref = store.getPrefs().model;
   els.model.value = models.includes(pref) ? pref : (cfg?.default_model ?? models[0] ?? "");
   els.model.disabled = models.length < 2;
-  els.model.closest(".select").hidden = !models.length;
+  els.model.closest(".select").hidden = models.length < 2;  // one model: nothing to choose
   syncContextSelectors();
   updateHint();
   renderReadout();

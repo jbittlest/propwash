@@ -11,7 +11,7 @@ let last = null;
 
 const events = [
   ["message_start", { type: "message_start", message: { id: "msg_stub", type: "message", role: "assistant", content: [],
-    model: "claude-opus-5", stop_reason: null, usage: { input_tokens: 10, output_tokens: 1 } } }],
+    model: "claude-opus-5-5", stop_reason: null, usage: { input_tokens: 10, output_tokens: 1 } } }],
   ["content_block_start", { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } }],
   ["content_block_delta", { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: "Hello" } }],
   ["content_block_delta", { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: " from" } }],

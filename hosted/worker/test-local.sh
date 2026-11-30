@@ -131,7 +131,7 @@ expect() {  # expect LABEL STATUS [CODE]
 }
 msg() {  # a valid streamed Messages request, with overrides: msg '"model": "x"'
   local extra="${1:-}"
-  echo "{\"model\": \"claude-opus-5\", \"max_tokens\": 1024, \"stream\": true, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}]${extra:+, $extra}}"
+  echo "{\"model\": \"claude-opus-5-5\", \"max_tokens\": 1024, \"stream\": true, \"messages\": [{\"role\": \"user\", \"content\": \"hi\"}]${extra:+, $extra}}"
 }
 POSTJ=(-X POST -H "Content-Type: application/json")
 PW=(-H "X-Propwash-Password: $PASSWORD")
@@ -143,7 +143,7 @@ req 203.0.113.1 "$BASE/api/health"
   || bad "health" "$(cat "$BODY")"
 req 203.0.113.1 "$BASE/api/config"
 [ "$(jq_ "(d['key_mode'], d['server_key'], d['server_key_password_required'], d['access_token_required'], d['transcripts'], d['web_search'], d['models'], d['default_model'], d['max_upload_mb'], d['hosted'], sorted(d['firmwares']))")" \
-  = "('server', True, True, False, False, True, ['claude-opus-5', 'claude-sonnet-5'], 'claude-opus-5', 64, True, ['ardupilot', 'betaflight', 'inav'])" ] \
+  = "('server', True, True, False, False, True, ['claude-opus-5-5'], 'claude-opus-5-5', 64, True, ['ardupilot', 'betaflight', 'inav'])" ] \
   && ok "config shape" || bad "config shape" "$(cat "$BODY")"
 req 203.0.113.1 "$BASE/api/nope"; expect "unknown route" 404 not_found
 req 203.0.113.1 -X DELETE "$BASE/api/health"; expect "wrong method" 405 method_not_allowed
@@ -190,9 +190,9 @@ echo "== /api/messages: validation"
 IP=198.51.100.200
 req $IP -X POST -H "Content-Type: text/plain" "${PW[@]}" -d "$(msg)" "$BASE/api/messages"; expect "text/plain body" 415 unsupported_media_type
 req $IP "${POSTJ[@]}" "${PW[@]}" -d "not json" "$BASE/api/messages"; expect "not JSON" 400 invalid_json
-req $IP "${POSTJ[@]}" "${PW[@]}" -d '{"model": "claude-opus-5", "max_tokens": 10, "stream": true, "messages": []' "$BASE/api/messages"
+req $IP "${POSTJ[@]}" "${PW[@]}" -d '{"model": "claude-opus-5-5", "max_tokens": 10, "stream": true, "messages": []' "$BASE/api/messages"
 expect "truncated JSON" 400 invalid_json
-req $IP "${POSTJ[@]}" "${PW[@]}" -d "$(msg | sed 's/claude-opus-5/claude-fable-5-2/')" "$BASE/api/messages"
+req $IP "${POSTJ[@]}" "${PW[@]}" -d "$(msg | sed 's/claude-opus-5-5/claude-fable-5-2/')" "$BASE/api/messages"
 expect "model not in the allowlist" 400 model_not_allowed
 req $IP "${POSTJ[@]}" "${PW[@]}" -d "$(msg | sed 's/"stream": true/"stream": false/')" "$BASE/api/messages"
 expect "stream false" 400 invalid_request
@@ -239,8 +239,9 @@ EOF
 req 198.51.100.202 "${POSTJ[@]}" "${PW[@]}" -d "$(msg '"metadata": {"user_id": "stub-429"}')" "$BASE/api/messages"
 [ "$STATUS" = 429 ] && [ "$(hdr Retry-After)" = 17 ] && [ "$(jq_ "d['error']['type']")" = rate_limit_error ] \
   && ok "upstream error passed through as-is (429, Retry-After 17, Anthropic's JSON)" || bad "upstream error" "$STATUS $(cat "$BODY")"
-req 198.51.100.203 "${POSTJ[@]}" "${PW[@]}" -d "$(msg | sed 's/claude-opus-5/claude-sonnet-5/')" "$BASE/api/messages"
-[ "$STATUS" = 200 ] && ok "claude-sonnet-5 relayed" || bad "sonnet" "$STATUS"
+IP=198.51.100.203
+req $IP "${POSTJ[@]}" "${PW[@]}" -d "$(msg | sed 's/claude-opus-5-5/claude-sonnet-5-5/')" "$BASE/api/messages"
+expect "Sonnet refused (Opus only)" 400 model_not_allowed
 
 echo "== rate limits (per address, per minute)"
 IP=198.51.100.210

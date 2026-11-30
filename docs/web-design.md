@@ -42,8 +42,8 @@ variables, never their values.
 |---|---|---|
 | `ANTHROPIC_API_KEY` | unset | Server key. When set, `PROPWASH_KEY_MODE` defaults to `server`. |
 | `PROPWASH_KEY_MODE` | `server` if a key is set, else `byok` | `server`: the server's key pays (an `X-Anthropic-Key` header is ignored). `byok`: each user supplies their own key in the UI (header `X-Anthropic-Key`); the server never stores or logs it. `both`: user key if sent, else server key. With `PROPWASH_SERVER_KEY_PASSWORD` the server key needs the password in both `server` and `both` (see "Key resolution"). |
-| `PROPWASH_MODEL` | `claude-opus-5` | Default model; must be in `PROPWASH_MODELS`. |
-| `PROPWASH_MODELS` | `claude-opus-5,claude-sonnet-5` | Allowlist offered in the UI; requests for other models are rejected. |
+| `PROPWASH_MODEL` | `claude-opus-5-5` | Default model; must be in `PROPWASH_MODELS`. |
+| `PROPWASH_MODELS` | `claude-opus-5-5` | Allowlist offered in the UI (the picker is hidden when there's only one); requests for other models are rejected. |
 | `PROPWASH_EFFORT` | `high` | `output_config.effort`: `low`, `medium`, `high`, `xhigh` or `max`. |
 | `PROPWASH_WEB_SEARCH` | `1` | Enable Anthropic server-side `web_search_20260209` + `web_fetch_20260209`. |
 | `PROPWASH_ACCESS_TOKEN` | unset | If set, every `/api/*` call except `/api/health` and `GET /api/files/{file_id}/plots/{name}` must send `Authorization: Bearer <token>` (UI prompts once, stores in localStorage). Plots are exempt because an `<img>` can't send the header; their URLs carry the upload's 128-bit random `file_id`. `/` and `/static/*` never need it (the page must load to ask for it). |

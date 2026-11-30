@@ -86,7 +86,7 @@ If your key pays:
 - **Tune the cost per answer.** A chat turn with tool calls reads settings, docs and
   analyzer output, so it runs to many thousands of input tokens; prompt caching makes the
   repeated history in later turns much cheaper. To spend less, offer a cheaper model
-  (`PROPWASH_MODELS=claude-sonnet-5`, `PROPWASH_MODEL=claude-sonnet-5`), lower
+  (`PROPWASH_MODELS=claude-sonnet-5-5`, `PROPWASH_MODEL=claude-sonnet-5-5`), lower
   `PROPWASH_EFFORT` to `medium`, or turn off web search (`PROPWASH_WEB_SEARCH=0`), which
   is billed per search on top of tokens. Current prices: Anthropic's pricing page.
 

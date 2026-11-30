@@ -99,7 +99,7 @@ More options (reverse proxy, Render, systemd): [docs/deploy.md](docs/deploy.md).
 
 ## API keys and cost
 
-Chat uses the Claude API (Claude Opus 5 by default). Three modes, set with
+Chat uses the Claude API (Claude Opus 5.5). Three modes, set with
 `PROPWASH_KEY_MODE`:
 
 | Mode | Who pays | Use it for |

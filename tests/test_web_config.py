@@ -12,7 +12,7 @@ from propwash.web.config import ConfigError, RateLimit, Settings, parse_rate_lim
 def test_defaults_without_a_key_are_byok():
     s = Settings.from_env({})
     assert s.key_mode == "byok" and not s.server_key and s.api_key is None
-    assert s.model == "claude-opus-5" and s.models == ("claude-opus-5", "claude-sonnet-5")
+    assert s.model == "claude-opus-5-5" and s.models == ("claude-opus-5-5",)
     assert s.effort == "high" and s.web_search and not s.enable_transcripts
     assert s.rate_limit == RateLimit(20, 3600)
     assert s.max_upload_mb == 64 and s.max_upload_bytes == 64 * 1024 * 1024 and s.upload_ttl_hours == 24

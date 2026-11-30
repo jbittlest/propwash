@@ -42,7 +42,7 @@ FALLBACK_BETA = "server-side-fallback-2026-07-01"
 # Models documented to accept fallbacks="default" with FALLBACK_BETA. Others get neither the
 # header nor the parameter: Fable 5.1, say, takes only the array form under another header,
 # and pairing a header with the wrong form is a 400.
-FALLBACK_MODELS = frozenset({"claude-opus-5"})
+FALLBACK_MODELS = frozenset({"claude-opus-5-5", "claude-opus-5"})
 
 Event = dict[str, Any]
 ClientFactory = Callable[[str | None], Any]

@@ -21,8 +21,8 @@ from ..ingest.transcripts import transcripts_enabled
 KeyMode = Literal["server", "byok", "both"]
 KEY_MODES: tuple[KeyMode, ...] = ("server", "byok", "both")
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
-DEFAULT_MODEL = "claude-opus-5"
-DEFAULT_MODELS = ("claude-opus-5", "claude-sonnet-5")
+DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_MODELS = ("claude-opus-5-5",)  # Opus only; PROPWASH_MODELS can offer more
 
 _MODEL_RE = re.compile(r"[a-z0-9][a-z0-9.\-]{1,63}")  # fullmatch
 # Browsers send header values as Latin-1 bytes and fetch() refuses anything outside it, so a

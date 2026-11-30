@@ -19,14 +19,15 @@
 import { FIRMWARES, TOOL_NAMES, getInfo, indexReady, isTool, runTool } from "./knowledge.js";
 import { compareVersions } from "./py.js";
 
-const MODELS = ["claude-opus-5", "claude-sonnet-5"];
-const DEFAULT_MODEL = "claude-opus-5";
+// Opus only (the host's choice). A declined request falls back server-side to another Opus.
+const MODELS = ["claude-opus-5-5"];
+const DEFAULT_MODEL = "claude-opus-5-5";
 const MAX_TOKENS = 64_000;
 const MAX_MESSAGES_BODY = 4 * 1024 * 1024;
 const MAX_TOOL_BODY = 256 * 1024;
 const ANTHROPIC_VERSION = "2023-06-01";
 // Beta headers the browser may send. The server's agent (web/agent.py) uses only the
-// fallback beta, and only for claude-opus-5; web_search_20260209 / web_fetch_20260209 need none.
+// fallback beta, and only for Opus 5.5 / 5; web_search_20260209 / web_fetch_20260209 need none.
 const ALLOWED_BETAS = new Set(["server-side-fallback-2026-07-01"]);
 // Top-level request fields relayed. Anything else (speed, container, mcp_servers, ...) could
 // change what the host pays for, so it is refused rather than forwarded.
@@ -34,7 +35,7 @@ const ALLOWED_FIELDS = new Set(["model", "max_tokens", "messages", "system", "to
   "output_config", "cache_control", "fallbacks", "stream", "metadata", "stop_sequences", "temperature", "top_p", "top_k"]);
 // Server tools the browser may declare (client tools have no type, or type "custom").
 const ALLOWED_TOOL_TYPES = new Set(["custom", "web_search_20260209", "web_fetch_20260209"]);
-const ALLOWED_FALLBACK_MODELS = new Set([...MODELS, "claude-opus-4-8"]);
+const ALLOWED_FALLBACK_MODELS = new Set([...MODELS, "claude-opus-5", "claude-opus-4-8"]);
 // Wrong passwords per address bucket, and from everywhere together, per fixed window
 // (web/app.py PASSWORD_ATTEMPTS / PASSWORD_ATTEMPTS_TOTAL, which slide over an hour).
 const PASSWORD_WINDOW_S = 3600;

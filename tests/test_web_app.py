@@ -94,8 +94,8 @@ def test_health_and_config(tmp_path, fake_index):
     assert h.status_code == 200 and h.json() == {"ok": True, "index_ready": True, "settings": 100, "boards": 7,
                                                  "chunks": 42, "version": app_mod.VERSION}
     cfg = c.get("/api/config").json()
-    assert cfg == {"key_mode": "server", "server_key": True, "models": ["claude-opus-5", "claude-sonnet-5"],
-                   "default_model": "claude-opus-5", "web_search": True, "transcripts": False, "max_upload_mb": 64,
+    assert cfg == {"key_mode": "server", "server_key": True, "models": ["claude-opus-5-5"],
+                   "default_model": "claude-opus-5-5", "web_search": True, "transcripts": False, "max_upload_mb": 64,
                    "access_token_required": False, "server_key_password_required": False,
                    "firmwares": {"betaflight": ["4.5.5"], "inav": cfg["firmwares"]["inav"],
                                  "ardupilot": cfg["firmwares"]["ardupilot"]}}
@@ -260,7 +260,8 @@ def test_analyze_cli_diff_text_and_file(tmp_path):
 def test_chat_streams_sse(tmp_path, fake_index):
     replies = [Reply([text("Let me check. "), tool_use("no_such_tool", {}, id="t1")], "tool_use"),
                Reply([text("All done.")])]
-    c, fake, keys = make(tmp_path, replies=replies)
+    # A host can still offer more than Opus (PROPWASH_MODELS); a non-default model is relayed as asked.
+    c, fake, keys = make(tmp_path, replies=replies, models=("claude-opus-5-5", "claude-sonnet-5"))
     r, events = chat(c, context={"firmware": "betaflight", "version": "4.5"}, model="claude-sonnet-5")
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/event-stream")
     assert r.headers["cache-control"] == "no-cache"

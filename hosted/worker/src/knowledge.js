@@ -137,7 +137,13 @@ function normalizeVersion(info, fw, version) {
   const known = fw === "betaflight" ? info.bf_versions : fw === "inav" ? info.inav_versions : (info.firmwares?.[fw] || []);
   const v = version.trim().replace(/^[vV]+/, "");
   if (known.includes(v)) return v;
-  const matches = known.filter((k) => k.startsWith(v + ".") || k === v).sort(compareVersions);
+  let matches = known.filter((k) => k.startsWith(v + ".") || k === v);
+  if (!matches.length && v.split(".").length >= 3) {
+    // An unindexed patch release (4.5.1, 2025.12.2): the indexed release of the same line.
+    const line = v.split(".").slice(0, 2).join(".");
+    matches = known.filter((k) => k.startsWith(line + "."));
+  }
+  matches.sort(compareVersions);
   return matches.length ? matches[matches.length - 1] : v;
 }
 

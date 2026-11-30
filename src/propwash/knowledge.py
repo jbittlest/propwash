@@ -59,6 +59,11 @@ def normalize_version(firmware: str, version: str | None) -> str | None:
     if version in known:
         return version
     matches = [k for k in known if k.startswith(version + ".") or k == version]
+    if not matches and version.count(".") >= 2:
+        # A patch release that isn't indexed (4.5.1, 2025.12.2): use the indexed release of
+        # the same line, not the newest firmware.
+        line = ".".join(version.split(".")[:2])
+        matches = [k for k in known if k.startswith(line + ".")]
     return sorted(matches, key=_version_key)[-1] if matches else version
 
 
