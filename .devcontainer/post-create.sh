@@ -4,6 +4,8 @@
 # index. About 5 minutes.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Also keep a log to look at later (`gh codespace ssh -- tail /tmp/propwash-setup.log`).
+exec > >(tee -a /tmp/propwash-setup.log) 2>&1
 
 UV_VERSION=0.12.13
 
