@@ -269,7 +269,7 @@ echo "== /api/params"
 IP=198.51.100.230
 req $IP "$BASE/api/params?firmware=emuflight&version=1.0"; expect "unknown firmware" 400 invalid_request
 req $IP "$BASE/api/params?firmware=betaflight"; expect "no version" 400 invalid_request
-req $IP "$BASE/api/params?firmware=betaflight&version=3.5"; expect "unknown version" 404 not_found
+req $IP "$BASE/api/params?firmware=betaflight&version=2.9"; expect "unknown version" 404 not_found
 req $IP --compressed "$BASE/api/params?firmware=betaflight&version=4.5.5"
 [ "$STATUS" = 200 ] && hdr Content-Encoding | grep -q gzip && [ "$(jq_ "(d['columns'][:4], len(d['rows']))")" = "(['firmware', 'version', 'vehicle', 'name'], 683)" ] \
   && ok "gzip'd for clients that accept it ($(wc -c < "$BODY" | tr -d ' ') bytes of JSON after decoding)" || bad "params gzip" "$STATUS $(cat "$HDRS")"
@@ -280,7 +280,7 @@ req $IP "$BASE/api/params?firmware=betaflight&version=4.5.5"
 req $IP -H "If-None-Match: $ETAG" "$BASE/api/params?firmware=betaflight&version=4.5.5"
 [ "$STATUS" = 304 ] && ok "If-None-Match -> 304" || bad "etag" "$STATUS"
 req $IP "$BASE/api/params/versions"
-[ "$(jq_ "d['ardupilot']")" = "['4.6.3', '4.7.1']" ] && ok "versions: $(cat "$BODY")" || bad "versions" "$(cat "$BODY")"
+[ "$(jq_ "d['ardupilot'][-2:]")" = "['4.6.3', '4.7.1']" ] && [ "$(jq_ "d['betaflight'][0]")" = 3.5.7 ] && ok "versions: $(cat "$BODY")" || bad "versions" "$(cat "$BODY")"
 
 echo "== tools vs the server's own code"
 if "$PY" "$HERE/test/compare_tools.py" --worker "$BASE" > "$TMP/compare.txt" 2>&1; then

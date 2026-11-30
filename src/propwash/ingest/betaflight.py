@@ -269,6 +269,12 @@ class _Source:
             if parts[0] == "drivers" and len(parts) > 2 and parts[1] in _OTHER_MCU_DRIVERS:
                 continue
             self.files[rel] = self.scan(path, rel)
+        # 4.0+ keep the setting table in cli/settings.c, 3.4-3.5 in interface/settings.c. The
+        # extractor addresses it as cli/settings.c; settings_rel is where it really is.
+        self.settings_rel = "cli/settings.c"
+        if "cli/settings.c" not in self.files and "interface/settings.c" in self.files:
+            self.settings_rel = "interface/settings.c"
+            self.files["cli/settings.c"] = self.files["interface/settings.c"]
         self.platform = self._platform_dir()
         if self.platform:  # MCU headers left src/main; DEFAULT_CPU_OVERCLOCK etc. live here
             for path in sorted(self.platform.rglob("*.[ch]")):
@@ -2303,7 +2309,7 @@ def _row(m: _Model, e: _Entry, tables: list) -> dict:
                  "scope": e.section, "type": f"{e.vtype} {e.mode}",
                  "default_value": None, "min": None, "max": None, "allowed": None,
                  "condition": _pretty_cond(m.src.stacks[e.sid]),
-                 "source": f"betaflight-{v}/src/main/cli/settings.c:{e.line}",
+                 "source": f"betaflight-{v}/src/main/{m.src.settings_rel}:{e.line}",
                  "default_source": None, "description": None, "units": None,
                  "_active": m.line_on(ctx, e.line - 1), "_issues": []}
     table: list | None = None
@@ -2489,7 +2495,8 @@ def parse_version(version: str) -> list[dict]:
 def all_params() -> list[dict]:
     rows = []
     for v in BF_VERSIONS:
-        if (SOURCES / f"betaflight-{v}" / "src" / "main" / "cli" / "settings.c").exists():
+        main = SOURCES / f"betaflight-{v}" / "src" / "main"
+        if (main / "cli" / "settings.c").exists() or (main / "interface" / "settings.c").exists():
             rows.extend(parse_version(v))
     return rows
 

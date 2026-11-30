@@ -119,7 +119,7 @@ def test_missing_index(tmp_path, fake_index):
     assert r.status_code == 503 and r.json()["error"]["code"] == "index_missing"
     r = c.post("/api/analyze", json={"text": HEADER_45 + "set x = 1\n"})
     assert r.status_code == 503 and r.json()["error"]["code"] == "index_missing"
-    assert c.get("/api/config").json()["firmwares"]["betaflight"][0] == "4.3.2"  # fallback list
+    assert c.get("/api/config").json()["firmwares"]["betaflight"][0] == "3.5.7"  # fallback list
 
 
 def test_home_and_static(tmp_path, fake_index, monkeypatch):

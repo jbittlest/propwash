@@ -44,9 +44,9 @@ const PASSWORD_ATTEMPTS_TOTAL = 200;
 const MIN_PASSWORD_CHARS = 8;
 // Shown when the index isn't imported yet (src/propwash/fetch.py).
 const FALLBACK_FIRMWARES = {
-  betaflight: ["4.3.2", "4.4.3", "4.5.5", "2025.12.5", "2026.6.1"],
-  inav: ["6.1.1", "7.1.2", "8.0.1", "9.1.0"],
-  ardupilot: ["4.6.3", "4.7.1"],
+  betaflight: ["3.5.7", "4.0.6", "4.1.7", "4.2.11", "4.3.2", "4.4.3", "4.5.5", "2025.12.5", "2026.6.1"],
+  inav: ["2.6.1", "3.0.2", "4.1.0", "5.1.0", "6.1.1", "7.1.2", "8.0.1", "9.1.0"],
+  ardupilot: ["4.1.5", "4.1.6", "4.1.7", "4.2.2", "4.2.3", "4.2.4", "4.3.8", "4.4.0", "4.4.4", "4.5.7", "4.6.3", "4.7.1"],
 };
 const VERSION_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$/;
 const BASE_HEADERS = { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" };

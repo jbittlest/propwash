@@ -245,12 +245,28 @@ def dumps(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
 
 
-def export(db: Path, out: Path) -> dict:
+def _combos(con: sqlite3.Connection) -> set[tuple[str, str, str]]:
+    return {(fw, veh or "", v) for fw, veh, v in con.execute("SELECT DISTINCT firmware, vehicle, version FROM params")}
+
+
+def export(db: Path, out: Path, since: Path | None = None) -> dict:
+    """since: the index the D1 database was last loaded from. Then only what's new is written
+    (settings of firmware versions it lacked, their /api/params payloads, and the lookup data),
+    to spend fewer of D1's daily row writes; schema, boards, chunks and the FTS index are left as is."""
     if not db.is_file():
         raise ExportError(f"no index at {db} (run `propwash build`, or pass --db)")
     consts = _propwash_constants(db)
     con = sqlite3.connect(db.resolve().as_uri() + "?mode=ro", uri=True)
     q = lambda sql, *a: con.execute(sql, a).fetchall()  # noqa: E731
+    new_combos: set[tuple[str, str, str]] | None = None
+    if since is not None:
+        old = sqlite3.connect(since.resolve().as_uri() + "?mode=ro", uri=True)
+        old_combos = _combos(old)
+        old.close()
+        new_combos = _combos(con) - old_combos
+        if not old_combos <= _combos(con):
+            raise ExportError(f"{since} has firmware versions this index lacks; an incremental export can't remove them")
+    changed_versions = {(fw, v) for fw, _, v in new_combos} if new_combos is not None else None
 
     # ---- what is in the index, and the transcript guard
     kinds = {k: n for k, n in q("SELECT kind, COUNT(*) FROM chunks GROUP BY kind")}
@@ -273,10 +289,11 @@ def export(db: Path, out: Path) -> dict:
     w = Writer(out)
     t0 = time.time()
 
-    (out / "reset.sql").write_text(RESET)
-    f = w.file("0000-schema")
-    f.raw(SCHEMA)
-    f.close()
+    if since is None:
+        (out / "reset.sql").write_text(RESET)
+        f = w.file("0000-schema")
+        f.raw(SCHEMA)
+        f.close()
 
     # ---- params (every column, every version)
     f = w.file("0010-params-", "-- params: firmware settings, every version\n")
@@ -284,17 +301,20 @@ def export(db: Path, out: Path) -> dict:
     for row in con.execute(f"SELECT {', '.join(PARAM_COLS)} FROM params ORDER BY firmware, version, vehicle, name"):
         rec = list(row)
         rec[2] = rec[2] or ""
+        n_params += 1  # all of them: info's counts describe the whole index
+        if new_combos is not None and (rec[0], rec[2], rec[1]) not in new_combos:
+            continue
         f.insert("params", PARAM_COLS, tuple(rec))
-        n_params += 1
     f.close()
 
     # ---- boards (rowids kept: find_board's ties follow the native table order)
-    f = w.file("0020-boards", "-- boards: flight controller / receiver / ESC targets\n")
+    f = w.file("0020-boards", "-- boards: flight controller / receiver / ESC targets\n") if since is None else None
     n_boards = 0
     board_corpus = []
     for row in con.execute(f"SELECT rowid, {', '.join(BOARD_COLS)} FROM boards ORDER BY rowid"):
         rowid, rec = row[0], dict(zip(BOARD_COLS, row[1:]))
-        f.insert("boards", ["rowid", *BOARD_COLS], (rowid, *row[1:]))
+        if f is not None:
+            f.insert("boards", ["rowid", *BOARD_COLS], (rowid, *row[1:]))
         n_boards += 1
         details = json.loads(rec["details"]) if rec["details"] else {}
         if not isinstance(details, dict) or not isinstance(details.get("summary", ""), str):
@@ -302,19 +322,22 @@ def export(db: Path, out: Path) -> dict:
         # knowledge.find_board's matching keys, made here with Python's own lower()
         text = " ".join([rec["name"], rec["manufacturer"] or "", details.get("summary", "")]).lower()
         board_corpus.append([rowid, rec["firmware"], rec["name"], re.sub(r"[^a-z0-9]", "", rec["name"].lower()), text])
-    f.close()
+    if f is not None:
+        f.close()
 
     # ---- chunks: public kinds only, rowids kept (FTS ties follow rowid order, as natively)
-    f = w.file("0030-chunks-", "-- chunk_docs: the text behind the full-text index (no transcripts)\n")
+    f = w.file("0030-chunks-", "-- chunk_docs: the text behind the full-text index (no transcripts)\n") if since is None else None
     n_chunks = 0
     for row in con.execute(f"SELECT rowid, {', '.join(CHUNK_COLS)} FROM chunks WHERE {public_where} ORDER BY rowid",
                            PUBLIC_KINDS):
         d = dict(zip(CHUNK_COLS, row[1:]))
         if d["kind"] not in PUBLIC_KINDS or str(d["source"] or "").lower().startswith("youtube:"):
             raise ExportError("internal error: a non-public chunk passed the filter")  # belt and braces
-        f.insert("chunk_docs", ["id", *CHUNK_COLS], row)
+        if f is not None:
+            f.insert("chunk_docs", ["id", *CHUNK_COLS], row)
         n_chunks += 1
-    f.close()
+    if f is not None:
+        f.close()
     if n_chunks != n_public:
         raise ExportError(f"exported {n_chunks} chunks but {n_public} are public")
 
@@ -375,6 +398,8 @@ def export(db: Path, out: Path) -> dict:
     params_bytes = 0
     for fw, versions in firmwares.items():
         for v in versions:
+            if changed_versions is not None and (fw, v) not in changed_versions:
+                continue
             rows = q(f"SELECT {', '.join(PARAM_COLS)} FROM params WHERE firmware=? AND version=? "
                      "ORDER BY vehicle, name", fw, v)
             body = dumps({"columns": PARAM_COLS, "rows": [list(r) for r in rows]}).encode("utf-8")
@@ -382,17 +407,18 @@ def export(db: Path, out: Path) -> dict:
             b64 = base64.b64encode(gzip.compress(body, compresslevel=9, mtime=0)).decode("ascii")
             for i, part in enumerate(pack(b64)):
                 f.insert("pw_params_json", ["firmware", "version", "part", "data"], (fw, v, i, part))
-    info["params_json_bytes"] = params_bytes
+    info["params_json_bytes"] = params_bytes  # incremental: only the payloads written this time
     f.insert("pw_meta", ["key", "value"], ("info", dumps(info)))  # last: its presence means the lookup data is in
     f.close()
 
     # ---- the full-text index: one 'rebuild' from chunk_docs (D1 counts it as one written row;
     # inserting the documents one by one would count one each), then merged into one segment
     # so a query reads as few pages as possible. 'rebuild' starts from scratch: re-runnable.
-    f = w.file("0050-fts", "-- chunks: build the FTS5 index over chunk_docs (re-runnable)\n")
-    f.raw("INSERT INTO chunks(chunks) VALUES('rebuild');")
-    f.raw("INSERT INTO chunks(chunks) VALUES('optimize');")
-    f.close()
+    if since is None:
+        f = w.file("0050-fts", "-- chunks: build the FTS5 index over chunk_docs (re-runnable)\n")
+        f.raw("INSERT INTO chunks(chunks) VALUES('rebuild');")
+        f.raw("INSERT INTO chunks(chunks) VALUES('optimize');")
+        f.close()
     con.close()
 
     # ---- the guard, on what was actually written
@@ -419,9 +445,11 @@ def main(argv: list[str] | None = None) -> None:
     env_db = os.environ.get("PROPWASH_DATA")
     ap.add_argument("--db", type=Path, default=Path(env_db).expanduser() / "propwash.db" if env_db else DEFAULT_DB)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--since", type=Path, metavar="OLD_DB",
+                    help="the index D1 was last loaded from: write only the new firmware versions and the lookup data")
     a = ap.parse_args(argv)
     try:
-        m = export(a.db.expanduser(), a.out)
+        m = export(a.db.expanduser(), a.out, a.since.expanduser() if a.since else None)
     except ExportError:
         for p in a.out.glob("*.sql") if a.out.exists() else ():
             p.unlink()

@@ -23,6 +23,8 @@ from typing import Any
 # Betaflight's settings tables in the index; a log is checked against its own major.minor release's
 from ..fetch import BF_VERSIONS
 
+CLI_FROM = (4, 3)  # the oldest Betaflight the doctor writes CLI for
+
 SEVERITY_ORDER = {"critical": 0, "problem": 1, "minor": 2}
 
 # Within a severity, the order a tuner works in: what can bring it down, then safety config, then
@@ -96,7 +98,9 @@ class Firmware:
         self.table = self._table()
 
     def _table(self) -> str | None:
-        if self.kind != "betaflight" or len(self.v) < 2:
+        # The fixes are written in 4.3+ terms (simplified-tuning sliders, d_min/d_max, the
+        # gyro_lpf names); older lines are indexed for lookups but get their values in words.
+        if self.kind != "betaflight" or len(self.v) < 2 or self.v[:2] < CLI_FROM:
             return None
         same = [t for t in BF_VERSIONS if _vtuple(t)[:2] == self.v[:2]]
         return same[-1] if same else None

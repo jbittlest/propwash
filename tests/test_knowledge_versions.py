@@ -13,7 +13,10 @@ from propwash import knowledge
     ("betaflight", "2025.12.2", "2025.12.5"),
     ("inav", "9", "9.1.0"),
     ("inav", "8.0.0", "8.0.1"),
-    ("betaflight", "4.2.0", "4.2.0"),          # a line that isn't indexed stays as asked
+    ("betaflight", "4.2.0", "4.2.11"),
+    ("betaflight", "3.5", "3.5.7"),
+    ("inav", "2.6.0", "2.6.1"),
+    ("betaflight", "3.1.0", "3.1.0"),          # a line that isn't indexed stays as asked
 ])
 def test_normalize_version(firmware, asked, indexed):
     assert knowledge.normalize_version(firmware, asked) == indexed
