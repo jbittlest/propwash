@@ -352,7 +352,9 @@ export function plotUrls(plots, fileId) {
   const out = [];
   for (const p of plots) {
     if (typeof p !== "string") continue;
-    if (/^\/api\/files\/[0-9a-f]{32}\/plots\/[A-Za-z0-9_.-]+\.png$/.test(p)) out.push(p);
+    // The hosted build's plots are made in this browser: blob URLs, "#name" carrying the file name.
+    if (/^blob:[^#\s]+#[A-Za-z0-9_.-]+\.png$/.test(p)) out.push(p);
+    else if (/^\/api\/files\/[0-9a-f]{32}\/plots\/[A-Za-z0-9_.-]+\.png$/.test(p)) out.push(p);
     else if (fileId && /^[0-9a-f]{32}$/.test(fileId)) {
       const name = p.split(/[\\/]/).pop();
       if (/^[A-Za-z0-9_.-]+\.png$/.test(name)) out.push(`/api/files/${fileId}/plots/${name}`);

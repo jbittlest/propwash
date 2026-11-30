@@ -1,0 +1,71 @@
+name: Pages
+
+# The static web app on GitHub Pages (https://jbittlest.github.io/propwash/): the same
+# frontend, with the analyzers running in the visitor's browser and chat going through the
+# hosted API (hosted/worker). See hosted/build_site.py.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/propwash/*.py"
+      - "src/propwash/web/static/**"
+      - "src/propwash/web/prompt.py"
+      - "src/propwash/web/tools.py"
+      - "src/propwash/web/agent.py"
+      - "src/propwash/tools/**"
+      - "hosted/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.12.13"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@bec219d24cd3e171d82865faccec33120bb574f4 # v10.1.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: ${{ env.PYTHON_VERSION }}
+          enable-cache: true
+      - run: uv sync --frozen --no-dev
+      - name: Cache wasi-sdk (about 190 MB, pinned by the build script)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/propwash-hosted
+          key: wasi-sdk-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('hosted/decoder/build-wasm.sh') }}
+      - name: blackbox_decode for the browser (WebAssembly, pinned commit)
+        run: sh hosted/decoder/build-wasm.sh hosted/dist/site/analyzer/blackbox_decode.wasm  # caches in ~/.cache/propwash-hosted
+      - name: Assemble the site
+        run: uv run --no-sync python hosted/build_site.py
+        env:
+          PYTHONPATH: src
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: hosted/dist/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

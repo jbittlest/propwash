@@ -189,6 +189,8 @@ def ensure_decoder() -> Path:
     """
     if DECODER.is_file() and os.access(DECODER, os.X_OK):
         return DECODER
+    if sys.platform == "emscripten":  # in a browser there is nothing to build: see _run_decoder
+        return DECODER
     env = _build_env()
     if _head(BUILD_DIR, env) != DECODER_COMMIT:
         if BUILD_DIR.exists():
@@ -284,6 +286,9 @@ def _run_decoder(cmd: list[str], path: str, keep_stdout: bool = True) -> subproc
     # the reference decoder can spin forever on some corrupt files; it normally does ~6 MB/s, so this is generous
     timeout = 20 + 2 * os.path.getsize(path) / 1e6
     try:
+        if sys.platform == "emscripten":  # Pyodide in a browser (hosted/analyzer): the pinned decoder built for WASI
+            from hosted_analyzer import run_decoder
+            return run_decoder(cmd, timeout, keep_stdout)
         return subprocess.run(cmd, stdout=subprocess.PIPE if keep_stdout else subprocess.DEVNULL,
                               stderr=subprocess.PIPE, timeout=timeout, check=False)
     except subprocess.TimeoutExpired:

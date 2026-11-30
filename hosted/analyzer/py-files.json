@@ -1,0 +1,20 @@
+{
+  "comment": "The Python the in-browser analyzer runs, served at analyzer/py/. build_site_part.copy_into reads this; py/index.json (generated) is what worker.js loads. propwash: paths under src/propwash, served at py/propwash/. hosted: files of hosted/analyzer, served at py/. rapidfuzz: the pure-Python half of the installed package (Pyodide has no build of it), served at py/rapidfuzz/, at the version uv.lock pins.",
+  "propwash": [
+    "__init__.py",
+    "db.py",
+    "fetch.py",
+    "knowledge.py",
+    "paths.py",
+    "tools/__init__.py",
+    "tools/blackbox.py",
+    "tools/cli_dump.py",
+    "tools/doctor.py"
+  ],
+  "hosted": [
+    "hosted_analyzer.py"
+  ],
+  "rapidfuzz": {
+    "version": "3.14.6"
+  }
+}

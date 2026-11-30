@@ -18,7 +18,7 @@ import * as fmt from "./format.js";
  * plots turn into a short note instead of a broken image.
  */
 export function plotFigure(url) {
-  const name = url.split("/").pop().replace(/\.png$/, "").replace(/[_-]+/g, " ");
+  const name = url.split(/[/#]/).pop().replace(/\.png$/, "").replace(/[_-]+/g, " ");
   const img = h("img", { src: url, alt: `Plot: ${name}`, loading: "lazy", decoding: "async" });
   const link = h("a", { href: url, target: "_blank", rel: "noopener noreferrer", class: "plot-link", title: "Open full size" }, img);
   const fig = h("figure", { class: "plot" }, link, h("figcaption", { text: name }));
@@ -403,7 +403,7 @@ export function analysisTurnView(turn, handlers) {
         h("div", null, h("span", { class: "label", text: a.kind === "blackbox" ? "Blackbox doctor" : "Analyzing without AI" }), h("h3", { class: "card-title", text: a.name || "attachment" })),
         h("span", { class: "badge", text: fmt.kindLabel(a.kind) })),
       h("div", { class: "card-running", role: "status" }, spinner(),
-        h("span", { text: a.kind === "blackbox" ? "Decoding the log and checking tune, noise, motors and battery" : "Running the analyzer" }), elapsed,
+        h("span", { class: "run-status", text: turn.progress || (a.kind === "blackbox" ? "Decoding the log and checking tune, noise, motors and battery" : "Running the analyzer") }), elapsed,
         h("button", { type: "button", class: "btn small ghost", text: "Cancel", onclick: () => handlers.onCancel?.(turn) })));
     return el;
   }

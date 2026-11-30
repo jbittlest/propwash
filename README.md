@@ -7,6 +7,10 @@ the official docs and your own quad's data, not from memory. Paste a `diff all`,
 drop in a blackbox log, or plug your flight controller into the browser, and it
 tells you what's actually going on, with links to where every fact comes from.
 
+**Try it: [jbittlest.github.io/propwash](https://jbittlest.github.io/propwash/)**. Drop a
+blackbox log and the doctor analyzes it right in your browser (the log never leaves
+your computer). Chat runs on the host's key and needs the host's password.
+
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jbittlest/propwash)
 
 ![propwash checking a Betaflight default against the firmware source and docs](docs/images/chat.png)

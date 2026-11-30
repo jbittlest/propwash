@@ -14,6 +14,7 @@
  */
 
 import { createApi, missingCredential } from "./api.js";
+import { createHostedApi } from "./hosted.js";
 import { browserStorage, conversationLocks, createStore, newId } from "./store.js";
 import { copyText, downloadText, focus, h, icon, replace, spinner } from "./dom.js";
 import * as fmt from "./format.js";
@@ -46,12 +47,17 @@ const state = {
 };
 
 // Which of the key and the host's password goes with a chat is api.js's chatAuthHeaders.
-const api = createApi({
-  getToken: () => store.getSecret("token"),
-  getApiKey: () => store.getSecret("apiKey"),
-  getPassword: () => store.getSecret("hostPassword"),
-  getConfig: () => state.config,
-});
+// The static (GitHub Pages) build sets PROPWASH_HOSTED in config.js: files stay in the browser,
+// the analyzers run in a Web Worker, and chat goes through the hosted API (hosted.js).
+const HOSTED = globalThis.PROPWASH_HOSTED;
+const api = HOSTED?.apiBase
+  ? createHostedApi({ apiBase: HOSTED.apiBase, getPassword: () => store.getSecret("hostPassword") })
+  : createApi({
+    getToken: () => store.getSecret("token"),
+    getApiKey: () => store.getSecret("apiKey"),
+    getPassword: () => store.getSecret("hostPassword"),
+    getConfig: () => state.config,
+  });
 
 const byId = (id) => document.getElementById(id);
 let els = {};
@@ -914,6 +920,12 @@ async function analyze(att) {
   announce(`Analyzing ${att.name}.`);
   const body = att.kind === "cli_text" ? { text: att.text } : { file_id: att.file_id };
   if (att.log_index) body.log_index = att.log_index;
+  // The static build runs the analyzer in this browser; its first use downloads Python, so say so.
+  const unwatch = api.analyzerProgress?.((msg) => {
+    turn.progress = String(msg);
+    const el = turnEl(turn.id)?.querySelector(".run-status");
+    if (el) el.textContent = turn.progress;
+  });
   try {
     const result = await api.analyze(body, { signal: controller.signal });
     turn.card = fmt.summarizeAnalysis(result, { kind: att.kind, name: att.name, fileId: att.file_id });
@@ -938,6 +950,8 @@ async function analyze(att) {
     if (isTokenError(e)) promptToken(e.message);
     announce(`Analysis failed: ${e.message}`);
   } finally {
+    unwatch?.();
+    delete turn.progress;
     state.analyses.delete(turn.id);
     saveNow(convId);
     release();

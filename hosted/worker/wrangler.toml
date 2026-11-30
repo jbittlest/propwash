@@ -1,0 +1,45 @@
+# propwash-api: the hosted propwash's server side (src/index.js lists the routes).
+#
+# Deploy, from this directory (hosted/worker):
+#   ../../.venv/bin/python export_d1.py                 # -> ../dist/d1/*.sql (no transcripts)
+#   npx -y wrangler@4 d1 create propwash                # paste its database_id below
+#   for f in ../dist/d1/0*.sql; do npx -y wrangler@4 d1 execute propwash --remote --file "$f" -y || break; done
+#   npx -y wrangler@4 secret put ANTHROPIC_API_KEY
+#   npx -y wrangler@4 secret put PROPWASH_SERVER_KEY_PASSWORD   # >= 8 printable ASCII characters
+#   npx -y wrangler@4 deploy
+# The import is ~68,000 D1 row writes (free plan: 100,000 a day). Each file can be re-run.
+# Local test (no account access): ./test-local.sh
+name = "propwash-api"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true          # https://propwash-api.<account subdomain>.workers.dev
+preview_urls = false
+
+[vars]
+# Pages allowed to call the API from a browser (exact origins, comma-separated).
+ALLOWED_ORIGINS = "https://jbittlest.github.io,http://localhost:8800,http://127.0.0.1:8800"
+# "true" makes /api/tool need X-Propwash-Password too (protects the D1 read quota).
+TOOLS_REQUIRE_PASSWORD = "false"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "propwash"
+# Placeholder: replace with the id `wrangler d1 create propwash` prints.
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Per-address limits, per Cloudflare location (period must be 10 or 60 seconds).
+# namespace_id must be unique in the Cloudflare account.
+[[ratelimits]]
+name = "MESSAGES_LIMITER"   # POST /api/messages (one chat turn makes several model calls)
+namespace_id = "7701"
+simple = { limit = 30, period = 60 }
+
+[[ratelimits]]
+name = "TOOL_LIMITER"       # POST /api/tool
+namespace_id = "7702"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "PARAMS_LIMITER"     # GET /api/params
+namespace_id = "7703"
+simple = { limit = 20, period = 60 }

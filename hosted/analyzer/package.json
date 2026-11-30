@@ -1,0 +1,13 @@
+{
+  "name": "propwash-hosted-analyzer",
+  "private": true,
+  "description": "Node test harness for the in-browser analyzer (the site itself loads Pyodide from the CDN).",
+  "type": "module",
+  "scripts": {
+    "test": "node test-node.mjs"
+  },
+  "devDependencies": {
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "pyodide": "314.0.8"
+  }
+}
