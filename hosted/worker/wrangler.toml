@@ -25,7 +25,7 @@ TOOLS_REQUIRE_PASSWORD = "false"
 binding = "DB"
 database_name = "propwash"
 # Placeholder: replace with the id `wrangler d1 create propwash` prints.
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "e3678126-1549-4519-9c92-de2892a3a86d"
 
 # Per-address limits, per Cloudflare location (period must be 10 or 60 seconds).
 # namespace_id must be unique in the Cloudflare account.
