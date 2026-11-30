@@ -170,6 +170,26 @@ and run `.venv/bin/propwash serve --reload` in a terminal.
 The codespace stops when idle; the index lives on its disk, so the next start takes
 seconds. A 2-core machine is enough.
 
+`devcontainer.json` sets `"waitFor": "postStartCommand"`: Codespaces otherwise runs the
+setup and start commands only once an editor attaches, which never happens for a codespace
+created with `gh codespace create` or woken up by someone opening its port link. So
+creation takes as long as setup (several minutes on 2 cores), and every start launches the
+app, with your Codespaces secrets.
+
+### Sharing a codespace's link with a friend
+
+1. Add the Codespaces secrets `ANTHROPIC_API_KEY` and `PROPWASH_SERVER_KEY_PASSWORD`
+   (8+ characters) with access to the repository:
+   `gh secret set NAME --user --app codespaces --repos OWNER/propwash` prompts for each value.
+2. `gh codespace create -R OWNER/propwash -b main -m basicLinux32gb --idle-timeout 240m`
+3. `gh codespace ports visibility 8000:public -c CODESPACE` and share the URL that
+   `gh codespace ports -c CODESPACE` prints, plus the password.
+
+Anyone with the link can analyze logs; only people with the password chat on your key.
+The link works while the codespace runs (it stops after the idle timeout; start it again
+from github.com/codespaces or with `gh codespace ssh -c CODESPACE -- true`). Codespaces is
+a development environment, not a host: fine for a friend or two, not for a public site.
+
 ## Docker and Docker Compose
 
 ```bash
