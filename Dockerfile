@@ -34,7 +34,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 
-COPY README.md ./
+COPY README.md LICENSE ./
 COPY src ./src
 # /app stays root-owned and read-only to the app, so everything is precompiled here.
 RUN uv sync --frozen --no-dev \

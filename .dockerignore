@@ -1,4 +1,4 @@
-# The image is built from pyproject.toml, uv.lock, README.md, src/, docker/ and scripts/
+# The image is built from pyproject.toml, uv.lock, README.md, LICENSE, src/, docker/ and scripts/
 # only. Everything else stays out of the build context: local data and secrets especially.
 
 # Cloned sources, index, uploads, sample logs
